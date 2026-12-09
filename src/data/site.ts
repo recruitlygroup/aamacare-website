@@ -11,8 +11,8 @@ export const site = {
   address: 'Kathmandu, Nepal',
   // Lead capture. Create a free Formspree form (formspree.io) or Web3Forms key and paste it here.
   // Formspree: formEndpoint = 'https://formspree.io/f/xxxxxxx'. Web3Forms: formEndpoint = 'https://api.web3forms.com/submit' and formAccessKey = 'your-key'.
-  formEndpoint: '',
-  formAccessKey: '',
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formAccessKey: '9b7a3b88-ff92-407c-b6f4-808e7c5365d8',
   // Cloudflare Web Analytics token (dash.cloudflare.com > Analytics > Web Analytics) and Google Search Console verification code.
   analyticsToken: '',
   searchConsoleVerification: '',
