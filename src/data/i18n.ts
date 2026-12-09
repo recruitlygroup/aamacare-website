@@ -17,10 +17,12 @@ export const t = {
   },
   ne: {
     nav: [
-      ['केयरगिभर चाहियो', '/ne/#services'],
-      ['आमाबुबाको हेरचाह', '/ne/#abroad'],
-      ['एकेडेमी', '/ne/#academy'],
-      ['सम्पर्क', '/contact/'],
+      ['सेवाहरू', '/ne/services/'],
+      ['आमाबुबाको हेरचाह', '/ne/care-for-parents/'],
+      ['हाम्रो बारेमा', '/ne/about/'],
+      ['प्रतिज्ञा', '/ne/promise/'],
+      ['काम गर्नुहोस्', '/ne/work-with-us/'],
+      ['सम्पर्क', '/ne/contact/'],
     ] as [string, string][],
     cta: 'केयरगिभर माग्नुहोस्',
     skip: 'मुख्य सामग्रीमा जानुहोस्',

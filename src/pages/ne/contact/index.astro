@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RequestForm from '../../../components/RequestForm.astro';
+import { site } from '../../../data/site';
+---
+<Base lang="ne" altPath="/contact/" title="केयरगिभर माग्नुहोस्" description="आमा केयरलाई तपाईंलाई के चाहिन्छ भन्नुहोस्। हामी काठमाडौं उपत्यका र पोखरामा तालिम प्राप्त, प्रमाणित हेरचाहकर्ताको सूची पठाउँछौं।">
+  <section class="page-hero"><div class="wrap"><div class="eyebrow">सम्पर्क</div><h1>केयरगिभर माग्नुहोस्</h1><p class="lead">तपाईंलाई के चाहिन्छ भन्नुहोस्। हामी सूची पठाउँछौं।</p></div></section>
+  <section class="section"><div class="wrap grid g2" style="align-items:start">
+    <RequestForm lang="ne" />
+    <div class="prose">
+      <h2>कुरा गर्न मन लाग्छ?</h2>
+      {site.phoneDisplay && <p><strong>फोन / WhatsApp:</strong> {site.phoneDisplay}</p>}
+      {site.email && <p><strong>इमेल:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      <p><strong>ठेगाना:</strong> काठमाडौं, नेपाल</p>
+    </div>
+  </div></section>
+</Base>

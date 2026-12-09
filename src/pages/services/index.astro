@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import { services } from '../../data/services';
 ---
-<Base title="Hire a nanny, carer or housekeeper in Nepal" description="Nannies, elderly carers, newborn carers, housekeepers and live-in carers in Nepal. Trained, verified and managed by Aama Care.">
+<Base altPath="/ne/services/" title="Hire a nanny, carer or housekeeper in Nepal" description="Nannies, elderly carers, newborn carers, housekeepers and live-in carers in Nepal. Trained, verified and managed by Aama Care.">
   <PageHero title="Care at home in Nepal" eyebrow="Services" lead="Choose the kind of help you need. Every carer is verified, trained and supported by Aama Care." crumbs={[['Services', '']]} />
   <section class="section"><div class="wrap grid g3">
     {services.map((s) => <a class="card" href={`/services/${s.slug}/`}><h3>{s.title}</h3><p>{s.short}</p><p><strong>For:</strong> {s.who}</p></a>)}

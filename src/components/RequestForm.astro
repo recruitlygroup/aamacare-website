@@ -2,25 +2,28 @@
 import { site } from '../data/site';
 import { services } from '../data/services';
 import { areas } from '../data/areas';
-interface Props { presetService?: string; presetArea?: string; }
-const { presetService = '', presetArea = '' } = Astro.props;
+interface Props { presetService?: string; presetArea?: string; lang?: 'en' | 'ne'; }
+const { presetService = '', presetArea = '', lang = 'en' } = Astro.props;
+const L = lang === 'ne'
+  ? { name: 'तपाईंको नाम', need: 'मलाई चाहिन्छ', area: 'क्षेत्र', hours: 'समय र सुरु हुने मिति', hoursPh: 'जस्तै: आइतबार–शुक्रबार, बिहान ८ देखि साँझ ५, माघबाट', more: 'अरू केही?', morePh: 'बच्चाको उमेर, भाषा, विशेष हेरचाह आवश्यकता', other: 'अन्य', send: 'अनुरोध पठाउनुहोस्' }
+  : { name: 'Your name', need: 'I need', area: 'Area', hours: 'Hours and start date', hoursPh: 'e.g. Mon–Fri, 8am–5pm, from January', more: 'Anything else?', morePh: "Children's ages, language needs, special care needs", other: 'Other', send: 'Send request' };
 ---
 <form class="request" id="request" data-wa={site.whatsapp} data-email={site.email}>
-  <label>Your name<input name="name" required autocomplete="name" /></label>
-  <label>I need
+  <label>{L.name}<input name="name" required autocomplete="name" /></label>
+  <label>{L.need}
     <select name="service">
       {services.map((s) => <option value={s.title} selected={s.slug === presetService}>{s.title}</option>)}
     </select>
   </label>
-  <label>Area
+  <label>{L.area}
     <select name="area">
       {areas.map((a) => <option value={a.name} selected={a.slug === presetArea}>{a.name}, {a.district}</option>)}
-      <option value="Other">Other</option>
+      <option value="Other">{L.other}</option>
     </select>
   </label>
-  <label>Hours and start date<input name="hours" placeholder="e.g. Mon–Fri, 8am–5pm, from January" /></label>
-  <label>Anything else?<textarea name="notes" rows="3" placeholder="Children's ages, language needs, special care needs"></textarea></label>
-  <button class="btn primary" type="submit">Send request</button>
+  <label>{L.hours}<input name="hours" placeholder={L.hoursPh} /></label>
+  <label>{L.more}<textarea name="notes" rows="3" placeholder={L.morePh}></textarea></label>
+  <button class="btn primary" type="submit">{L.send}</button>
   <div id="req-out" class="note" hidden></div>
 </form>
 <script>
