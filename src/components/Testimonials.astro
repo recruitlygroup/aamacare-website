@@ -1,0 +1,12 @@
+---
+import { testimonials } from '../data/proof';
+interface Props { audience?: 'family' | 'diaspora' | 'employer' | 'carer'; title?: string; }
+const { audience, title = 'What families and carers say' } = Astro.props;
+const items = audience ? testimonials.filter((t) => t.audience === audience) : testimonials;
+---
+{items.length > 0 && (
+  <section class="section"><div class="wrap">
+    <div class="eyebrow">Real stories</div><h2>{title}</h2>
+    <div class="grid g3" style="margin-top:1.4rem">{items.map((t) => <figure class="card" style="margin:0"><blockquote style="margin:0 0 1rem;font-size:1.05rem">“{t.quote}”</blockquote><figcaption><strong>{t.name}</strong><br /><span style="color:var(--muted)">{t.role}</span></figcaption></figure>)}</div>
+  </div></section>
+)}

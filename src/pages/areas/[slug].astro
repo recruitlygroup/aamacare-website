@@ -4,8 +4,11 @@ import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import { areas } from '../../data/areas';
 import { services } from '../../data/services';
+import { branches } from '../../data/branches';
 export function getStaticPaths() { return areas.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
 const { a } = Astro.props;
+const branchSlug = a.slug === 'pokhara' ? 'pokhara' : a.slug === 'bhaktapur' ? 'bhaktapur' : ['jawalakhel','pulchowk','sanepa','kupondole','bhaisepati'].includes(a.slug) ? 'lalitpur' : 'kathmandu';
+const branch = branches.find((b) => b.slug === branchSlug);
 const near = areas.filter((x) => x.slug !== a.slug && x.district === a.district).slice(0, 4);
 ---
 <Base title={`Nanny, carer and housekeeper in ${a.name}`} description={`Trained, verified nannies, elderly carers and housekeepers in ${a.name}, ${a.district}. ${a.blurb}`}>
@@ -14,6 +17,7 @@ const near = areas.filter((x) => x.slug !== a.slug && x.district === a.district)
     <div class="prose narrow" style="margin:0 0 2rem"><p>{a.note}</p><p>Aama Care matches carers to your home, hours and language, and handles contracts and payroll.</p></div>
     <h2>Services in {a.name}</h2>
     <div class="grid g3" style="margin-top:1.2rem">{services.map((s) => <a class="card" href={`/services/${s.slug}/`}><h3>{s.title}</h3><p>{s.short}</p></a>)}</div>
+    {branch && <div class="card" style="margin-top:2rem"><h3>Train and hire close to {a.name}</h3><p>Our nearest academy branch is <a href={`/academy/branches/${branch.slug}/`}>{branch.name}</a> at {branch.area}. Carers placed in {a.name} are trained to the same standard. <a href="/vetting-and-training/">How we vet carers</a>.</p></div>}
     {near.length > 0 && <><h2 style="margin-top:2.4rem">Nearby areas</h2><p>{near.map((n, i) => <><a href={`/areas/${n.slug}/`}>{n.name}</a>{i < near.length - 1 ? ', ' : ''}</>)}</p></>}
   </div></section>
   <CTA title={`Need a carer in ${a.name}?`} />

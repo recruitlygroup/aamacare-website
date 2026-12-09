@@ -11,6 +11,18 @@ import { site } from '../../data/site';
     <div class="grid g3">
       {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><span class="chip">{c.flag}</span>{c.status === 'government-only' && <span class="chip" style="margin-left:.4rem;background:#e7ecff;color:#1f2a5c">Government route only</span>}{c.status === 'paused' && <span class="chip" style="margin-left:.4rem;background:#fbe3dc;color:#8a2f1a">Paused</span>}<h3 style="margin-top:.6rem">{c.name}</h3><p>{c.summary}</p></a>)}
     </div>
+    <h2 style="margin-top:3rem">How hiring works</h2>
+    <ol class="step-list" style="max-width:760px">
+      <li><strong>Tell us the role.</strong> Country, job, numbers, start date and language needs.</li>
+      <li><strong>We confirm the legal route.</strong> We explain which route applies for your country and what documents you need.</li>
+      <li><strong>We prepare candidates.</strong> Candidates complete Aama Care Academy training and are interviewed.</li>
+      <li><strong>You interview and select.</strong> You make the final choice.</li>
+      <li><strong>Visa and travel.</strong> Following Nepal's rules and your country's rules.</li>
+      <li><strong>Settling in.</strong> We stay in touch after arrival.</li>
+    </ol>
+    <h2 style="margin-top:2rem">Why employers choose an ethical route</h2>
+    <ul class="checklist"><li>Workers pay no recruitment fees, which reduces the risk of debt and exploitation</li><li>Training matched to your country's care standards</li><li>Clear, written terms</li></ul>
+    <p style="margin-top:1rem">See our <a href="/academy/">academy courses</a> and <a href="/vetting-and-training/">vetting process</a>.</p>
     <div class="note" style="margin-top:2rem">Information on this section was last checked in {site.verified}. Immigration and labour rules change; always confirm current requirements with the relevant authority.</div>
   </div></section>
   <CTA title="Hiring caregivers from Nepal?" text="Tell us the role, the country and how many people you need." />

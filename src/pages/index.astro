@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { liveNumbers } from '../data/proof';
+import { branches } from '../data/branches';
 import { services } from '../data/services';
 import { countries } from '../data/countries';
 import { courses } from '../data/courses';
@@ -32,6 +35,10 @@ const faqs = [
     .trust ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; list-style: none; padding: 1rem 0; margin: 0; }
     .trust li { display: flex; gap: .6rem; align-items: center; font-weight: 600; font-size: .95rem; }
     .trust li span { color: var(--marigold); font-size: 1.2rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; padding: 1.4rem 0; text-align: center; }
+    .stats b { display: block; font-family: var(--serif, Fraunces, Georgia, serif); font-size: 2rem; color: var(--indigo); }
+    .stats span { color: var(--muted); font-size: .9rem; }
+    .aud a.card { text-decoration: none; color: inherit; } .aud a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .doors { grid-template-columns: 1fr; } .art { max-width: 380px; margin-inline: auto; } }
   </style>
 
@@ -70,6 +77,23 @@ const faqs = [
     </div>
   </div>
 
+  <div class="wrap"><div class="stats">
+    <div><b>{branches.length}</b><span>training branches across Nepal</span></div>
+    <div><b>{courses.length}</b><span>care and nanny courses</span></div>
+    <div><b>1st &amp; 15th</b><span>new batch every month</span></div>
+    <div><b>0</b><span>fees charged to workers</span></div>
+    {liveNumbers.map((n) => <div><b>{n.value}</b><span>{n.label}</span></div>)}
+  </div></div>
+
+  <section class="section alt aud"><div class="wrap">
+    <div class="eyebrow">Start here</div><h2>Who are you looking for help for?</h2>
+    <div class="grid g3" style="margin-top:1.4rem">
+      <a class="card" href="/services/"><h3>My family in Nepal</h3><p>A nanny, elderly carer, newborn carer or housekeeper for your home.</p><p><strong>See services →</strong></p></a>
+      <a class="card" href="/care-for-parents-in-nepal/"><h3>My parents in Nepal, while I live abroad</h3><p>A trained carer at home and regular WhatsApp updates for you.</p><p><strong>Care for parents →</strong></p></a>
+      <a class="card" href="/hire-from-nepal/"><h3>My business or home abroad</h3><p>Hire trained Nepali carers through an ethical, zero-fee-for-workers route.</p><p><strong>Hire from Nepal →</strong></p></a>
+    </div>
+  </div></section>
+
   <section class="section" id="services">
     <div class="wrap">
       <div class="eyebrow">Care at home</div>
@@ -106,6 +130,14 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <section class="section" style="background:var(--indigo);color:#e9ecff"><div class="wrap grid g2" style="align-items:center">
+    <div><div class="eyebrow" style="color:var(--marigold)">Our ethical model</div><h2 style="color:#fff">The worker never pays. Not once.</h2>
+    <p class="lead" style="color:#cfd5f5">Many workers go into debt just to get a care job. We do the opposite: families and employers pay for our service, and carers join, train and are placed without paying us a rupee in recruitment fees.</p></div>
+    <ul class="checklist" style="color:#fff"><li>No placement or recruitment fee for carers</li><li>Written contract before the first day</li><li>Carers keep their own passport and documents</li><li>Fair, on-time pay through managed payroll</li><li><a href="/promise/" style="color:var(--marigold)">Read the full promise →</a></li></ul>
+  </div></section>
+
+  <Testimonials />
 
   <section class="section" id="abroad">
     <div class="wrap grid g2" style="align-items:center">

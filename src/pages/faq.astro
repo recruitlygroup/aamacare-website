@@ -3,19 +3,40 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import CTA from '../components/CTA.astro';
-const items = [
-  { q: 'Do carers pay Aama Care anything?', a: 'No. Workers never pay placement or recruitment fees. Families and employers pay for our service.' },
-  { q: 'How do you check carers?', a: 'We verify identity, interview candidates, check references, and train them through Aama Care Academy.' },
-  { q: 'Can I interview a carer before hiring?', a: 'Yes. We arrange interviews and a paid trial.' },
-  { q: 'What is managed payroll?', a: 'The carer is employed through Aama Care and you pay us one monthly invoice. We handle salary, leave, contributions and cover.' },
-  { q: 'What if the carer is not a good match?', a: 'Tell us. Within the replacement period we find another carer without a new placement fee.' },
-  { q: 'Do you serve areas outside Kathmandu Valley?', a: 'We serve Kathmandu, Lalitpur and Bhaktapur, and Pokhara on request.' },
-  { q: 'I live abroad. Can you care for my parents in Nepal?', a: 'Yes. See care for parents in Nepal. We send regular updates to you and your family.' },
-  { q: 'Do you place carers overseas?', a: 'We train candidates and support employers abroad who hire Nepali caregivers, following the rules of Nepal and the destination country.' },
+const groups = [
+  { id: 'families', title: 'Families in Nepal', items: [
+    { q: 'Do carers pay Aama Care anything?', a: 'No. Workers never pay placement or recruitment fees. Families and employers pay for our service.' },
+    { q: 'How do you check carers?', a: 'We verify identity, interview candidates, check references, and train them through Aama Care Academy. See our vetting and training page for the full process.' },
+    { q: 'Can I interview a carer before hiring?', a: 'Yes. We arrange interviews and a paid trial.' },
+    { q: 'What is managed payroll?', a: 'The carer is employed through Aama Care and you pay us one monthly invoice. We handle salary, leave, contributions and cover.' },
+    { q: 'What if the carer is not a good match?', a: 'Tell us. Within the replacement period we find another carer without a new placement fee.' },
+    { q: 'Which areas do you serve?', a: 'We serve Kathmandu, Lalitpur and Bhaktapur, and Pokhara on request. See our areas page.' },
+  ]},
+  { id: 'abroad', title: 'Nepalis living abroad', items: [
+    { q: 'I live abroad. Can you care for my parents in Nepal?', a: 'Yes. We match a trained elderly carer and send regular updates to you and your family.' },
+    { q: 'How will I know my parents are well?', a: 'We agree an update routine with you, including messages and photos, and a named contact at Aama Care.' },
+    { q: 'How do I pay from abroad?', a: 'We send a monthly invoice and confirm the payment options available when you request care.' },
+    { q: 'What if the carer is sick?', a: 'We arrange cover so your parents are not left alone.' },
+  ]},
+  { id: 'employers', title: 'Overseas employers', items: [
+    { q: 'Do you place carers overseas?', a: 'We train candidates and support employers abroad who hire Nepali caregivers, following the rules of Nepal and the destination country.' },
+    { q: 'Which countries do you cover?', a: 'See our country guides. Some routes are government-only or currently paused, and we say so clearly.' },
+    { q: 'Who pays recruitment costs?', a: 'Employers pay. Workers pay no recruitment or placement fees to Aama Care.' },
+    { q: 'Can you guarantee visas?', a: 'No. Nobody can. Visa decisions belong to the authorities. We prepare candidates and documents carefully.' },
+  ]},
+  { id: 'carers', title: 'Carers and candidates', items: [
+    { q: 'Do I pay to train or get a job?', a: 'Training courses have their own terms; ask your nearest branch. We never charge placement or recruitment fees for jobs through Aama Care.' },
+    { q: 'Do I need experience?', a: 'No. Our courses begin with the basics.' },
+    { q: 'When do new batches start?', a: 'On the 1st and 15th of every month, with morning, day and afternoon shifts.' },
+    { q: 'Will I keep my own passport?', a: 'Always. Your documents stay with you.' },
+  ]},
 ];
 ---
-<Base altPath="/ne/faq/" title="Frequently asked questions" description="Answers about Aama Care: fees, checks, payroll, replacement, care for parents in Nepal and hiring caregivers from Nepal.">
+<Base altPath="/ne/faq/" title="Frequently asked questions" description="Answers for families, Nepalis abroad, overseas employers and carers: fees, vetting, payroll, replacement, training and hiring from Nepal.">
   <PageHero title="Frequently asked questions" crumbs={[['FAQ', '']]} />
-  <section class="section"><div class="narrow"><Faq items={items} /></div></section>
+  <section class="section"><div class="narrow">
+    <p>Jump to: {groups.map((g, i) => <><a href={`#${g.id}`}>{g.title}</a>{i < groups.length - 1 ? ' · ' : ''}</>)}</p>
+    {groups.map((g) => <><h2 id={g.id} style="margin-top:2.2rem">{g.title}</h2><Faq items={g.items} /></>)}
+  </div></section>
   <CTA />
 </Base>

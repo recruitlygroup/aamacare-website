@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import Faq from '../components/Faq.astro';
+import { courses } from '../data/courses';
+import { branches, batchInfo } from '../data/branches';
+const faqs = [
+  { q: 'Do you run police checks?', a: 'We verify identity and references. Ask us which additional checks are available for your situation, and we will tell you plainly what has and has not been checked for each carer.' },
+  { q: 'Will I know what training a carer has?', a: 'Yes. We share the course the carer completed, so you can see what they studied.' },
+  { q: 'Are trainers qualified?', a: 'Ask us about the trainers at the branch near you. We are happy to explain who teaches each course.' },
+];
+---
+<Base title="How we vet and train our carers" description="Identity checks, interviews, references and Aama Care Academy training across 18 branches. See exactly how every carer is prepared before we introduce them." jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Vetting and training' }}>
+  <PageHero title="How we vet and train our carers" eyebrow="Trust, in detail" lead="You are inviting someone into your home or your parents' home. Here is exactly what we do before we introduce a carer." crumbs={[['Vetting and training', '']]} />
+  <section class="section"><div class="narrow">
+    <h2>Our checks, step by step</h2>
+    <ol class="step-list">
+      <li><strong>Identity verification.</strong> We check identity documents in person.</li>
+      <li><strong>Interview.</strong> We talk with every candidate about experience, attitude and approach to care.</li>
+      <li><strong>References.</strong> We contact previous employers or referees where they exist.</li>
+      <li><strong>Training.</strong> Candidates complete an Aama Care Academy course, taught the same way at all {branches.length} branches.</li>
+      <li><strong>Practical assessment.</strong> We observe hands-on skills before a carer is introduced to families.</li>
+      <li><strong>Your interview and paid trial.</strong> You make the final decision after meeting the carer.</li>
+    </ol>
+    <h2 style="margin-top:2.4rem">Training you can see</h2>
+    <p>Aama Care Academy teaches {courses.length} courses. {batchInfo.starts}</p>
+    <table class="simple"><thead><tr><th>Course</th><th>Length</th></tr></thead><tbody>{courses.map((c) => <tr><td><a href={`/academy/${c.slug}/`}>{c.title}</a></td><td>{c.length} ({c.hours} hours)</td></tr>)}</tbody></table>
+    <h2 style="margin-top:2.4rem">What we will never do</h2>
+    <ul class="checklist"><li>Charge a worker a recruitment or placement fee</li><li>Hold a carer's passport or documents</li><li>Hide a carer's history or training from you</li><li>Promise a job or visa that we cannot guarantee</li></ul>
+    <h2 style="margin-top:2.4rem">Questions</h2><Faq items={faqs} />
+  </div></section>
+  <CTA />
+</Base>

@@ -17,6 +17,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.title
       <h2>What the carer does</h2>
       <ul class="checklist">{s.duties.map((d) => <li>{d}</li>)}</ul>
       <h2>How it works</h2><p>{s.how}</p>
+      <h2>How we vet carers</h2>
+      <p>Every carer is identity-verified, interviewed, reference-checked and trained at Aama Care Academy before we introduce them. <a href="/vetting-and-training/">See the full process</a>. Workers never pay us any fee.</p>
       <h2>Available in</h2>
       <p>{areas.map((a, i) => <><a href={`/areas/${a.slug}/`}>{a.name}</a>{i < areas.length - 1 ? ', ' : ''}</>)}</p>
     </div>
