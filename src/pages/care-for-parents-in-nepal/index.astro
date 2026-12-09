@@ -3,27 +3,44 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Faq from '../../components/Faq.astro';
+import AcademyStrip from '../../components/AcademyStrip.astro';
 const faqs = [
-  { q: 'How do I pay from abroad?', a: 'We invoice you monthly and confirm accepted payment options when you request care.' },
-  { q: 'How will I know my parents are okay?', a: 'The carer and our team send regular updates by WhatsApp to you and the family members you choose.' },
-  { q: 'What if the carer is sick?', a: 'We arrange cover so your parents are never without help.' },
+  { q: 'How do I pay from abroad?', a: 'We invoice you monthly and confirm accepted payment options when you request care. You pay once; we pay the carer.' },
+  { q: 'How will I know my parents are okay?', a: 'The carer and our team send regular updates by WhatsApp to you and the family members you choose. We agree the routine with you before the carer starts.' },
+  { q: 'What if the carer is sick or on leave?', a: 'With managed payroll, we arrange cover so your parents are never without help.' },
+  { q: 'What if there is an emergency?', a: 'We agree an emergency plan with you at the start: who to call, which hospital, and who in the family is notified first. The carer follows the plan and contacts us immediately.' },
   { q: 'Can the carer take my parents to the doctor?', a: 'Yes. Carers can accompany your parents to appointments and follow the doctor\'s instructions. They do not replace medical professionals.' },
+  { q: 'Can I meet the carer before they start?', a: 'Yes. We introduce the carer by video call, and your parents can meet them too.' },
+  { q: 'What if the match is not right?', a: 'If the carer leaves or is not suitable within 90 days of their first day, we provide one free replacement. See the replacement guarantee for conditions.' },
 ];
 ---
-<Base title="Care for your parents in Nepal while you live abroad" description="Trained elderly carers for parents in Nepal, with regular WhatsApp updates for family abroad, managed payroll and cover. Aama Care." altPath="/ne/care-for-parents/">
-  <PageHero title="Your aama, in good hands while you're away" eyebrow="For Nepalis living abroad" lead="A trained, verified carer for your parents in Nepal, with updates for the whole family." crumbs={[['Care for parents in Nepal', '']]} />
-  <section class="section"><div class="wrap grid g2">
+<Base title="Care for your parents in Nepal while you live abroad" description="Trained elderly carers for parents in Nepal, with regular WhatsApp updates for family abroad, one monthly invoice, managed payroll and cover. Aama Care." altPath="/ne/care-for-parents/">
+  <PageHero title="Your aama, in good hands while you're away" eyebrow="For Nepalis living abroad" lead="A trained, verified carer for your parents in Nepal. One monthly payment. Regular updates for the whole family." crumbs={[['Care for parents in Nepal', '']]} />
+  <section class="section"><div class="wrap">
+    <div class="grid g3">
+      <div class="card"><h3>1. A trained carer</h3><p>Trained at Aama Care Academy and verified before we introduce them.</p></div>
+      <div class="card"><h3>2. Managed payroll</h3><p>You pay one monthly invoice. We handle salary, leave and cover. You never chase a payment to a carer.</p></div>
+      <div class="card"><h3>3. Updates you can count on</h3><p>Regular WhatsApp updates to you and the family members you choose.</p></div>
+    </div>
+  </div></section>
+  <section class="section alt"><div class="wrap grid g2">
     <div class="prose">
       <h2>What your parents receive</h2>
       <ul class="checklist"><li>Personal care and mobility support</li><li>Meals, hydration and medicine reminders as directed</li><li>Companionship, walks and hospital visits</li><li>Light housekeeping</li></ul>
       <h2>What you receive</h2>
-      <ul class="checklist"><li>Regular updates and photos by WhatsApp</li><li>One monthly invoice, with salary and cover handled</li><li>A replacement if the carer is ill or the match is not right</li><li>A named contact at Aama Care</li></ul>
+      <ul class="checklist"><li>Regular updates and photos, in the way and at the times you choose</li><li>One monthly invoice, with salary and cover handled</li><li>A named contact at Aama Care who knows your family</li><li>A 90-day replacement guarantee</li><li>An emergency plan agreed before the carer starts</li></ul>
     </div>
-    <div class="prose">
-      <h2>How it works</h2>
-      <ol class="step-list"><li>Tell us where your parents live and what help they need.</li><li>We match and introduce a trained elderly carer by video call.</li><li>The carer starts, and updates begin.</li></ol>
+    <div class="card" style="align-self:start">
+      <span class="chip">Example of an update</span>
+      <p style="margin-top:.8rem"><em>An illustration of the format, not a real family.</em></p>
+      <p><strong>Evening update</strong><br />Breakfast and lunch finished. Medicine taken at the times your doctor set. Short walk in the garden. Mood: cheerful, asked about the grandchildren. Nothing to report.</p>
+      <p style="color:var(--muted)">You agree the content and frequency with us at the start.</p>
     </div>
   </div></section>
+  <section class="section"><div class="narrow"><h2>How it works</h2>
+    <ol class="step-list"><li><strong>Tell us about your parents.</strong> Where they live, their health needs and language.</li><li><strong>We match and introduce.</strong> You meet the carer by video call, with your parents if you wish.</li><li><strong>The carer starts.</strong> You get your first update the same day.</li><li><strong>One monthly invoice.</strong> We pay the carer and arrange cover.</li></ol>
+  </div></section>
+  <AcademyStrip slugs={['ctevt-certified-caregiver', 'european-elderly-care-assistant', 'psw-cna-pathway']} title="Elderly carers trained at Aama Care Academy" />
   <section class="section alt"><div class="narrow"><h2>Questions from families abroad</h2><Faq items={faqs} /></div></section>
   <CTA title="Start care for your parents" text="Tell us their area and needs. We reply with a plan." />
 </Base>

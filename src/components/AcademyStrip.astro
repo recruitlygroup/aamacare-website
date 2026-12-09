@@ -1,0 +1,18 @@
+---
+import { courses } from '../data/courses';
+import { branches } from '../data/branches';
+interface Props { slugs?: string[]; title?: string; }
+const { slugs = [], title = 'Trained at Aama Care Academy, not just placed' } = Astro.props;
+const list = slugs.length ? courses.filter((c) => slugs.includes(c.slug)) : courses;
+---
+<section class="section" style="background:var(--indigo);color:#e9ecff">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--marigold)">Aama Care Academy</div>
+    <h2 style="color:#fff">{title}</h2>
+    <p class="lead" style="color:#cfd5f5">Every carer completes a course at one of our {branches.length} academy branches, built on national and international care curricula. The training they completed is shown on their profile, so you see what they studied, not just a name.</p>
+    <div class="grid g3" style="margin-top:1.4rem">
+      {list.map((c) => <a class="card" href={`/academy/${c.slug}/`} style="text-decoration:none"><span class="chip">{c.length} · {c.hours} hours</span><h3 style="margin-top:.6rem">{c.title}</h3><p style="color:var(--muted)">{c.curriculum}</p></a>)}
+    </div>
+    <p style="margin-top:1.4rem"><a class="btn primary" href="/vetting-and-training/">See how we vet and train</a> <a class="btn ghost" href="/academy/" style="margin-left:.6rem;color:#fff;border-color:#fff">All courses and branches</a></p>
+  </div>
+</section>

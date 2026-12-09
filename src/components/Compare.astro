@@ -1,0 +1,19 @@
+---
+const rows = [
+  ['Training', 'Often a quick introduction or none at all', 'A full course at Aama Care Academy, 360 to 900 hours, on national and international curricula'],
+  ['Proof of training', 'Hard to see or verify', 'Shown on every carer profile'],
+  ['Who pays the agency', 'Sometimes the worker', 'Never the worker. Families and employers only'],
+  ['Checks', 'Not always explained', 'Identity, references, interview and practical assessment, explained in full'],
+  ['Pay and contract', 'You manage it, or it is informal', 'Written contract, and managed payroll if you choose it'],
+  ['If it does not work', 'Often unclear', 'Free replacement within 90 days, with written terms'],
+  ['Family abroad', 'Rarely supported', 'Regular updates and one monthly invoice'],
+];
+---
+<section class="section alt"><div class="wrap">
+  <div class="eyebrow">Why families choose Aama Care</div>
+  <h2>Many agencies just send helpers. We train carers and never charge the worker.</h2>
+  <div style="overflow-x:auto;margin-top:1.4rem"><table class="simple"><thead><tr><th></th><th>Many agencies</th><th>Aama Care</th></tr></thead><tbody>
+    {rows.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}
+  </tbody></table></div>
+  <p style="margin-top:1rem"><a href="/promise/">Read our promise</a> · <a href="/replacement-guarantee/">Replacement guarantee</a> · <a href="/vetting-and-training/">Vetting and training</a></p>
+</div></section>

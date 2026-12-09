@@ -3,10 +3,18 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Faq from '../../components/Faq.astro';
+import AcademyStrip from '../../components/AcademyStrip.astro';
+import Compare from '../../components/Compare.astro';
 import { services } from '../../data/services';
 import { areas } from '../../data/areas';
 export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
+const map = {
+  'nanny': ['newborn-infant-nanny-care'], 'newborn-care': ['newborn-infant-nanny-care'],
+  'elderly-care': ['ctevt-certified-caregiver', 'european-elderly-care-assistant', 'psw-cna-pathway'],
+  'live-in-care': ['ctevt-certified-caregiver'], 'part-time-help': ['ctevt-certified-caregiver', 'newborn-infant-nanny-care'], 'housekeeper': ['ctevt-certified-caregiver'],
+};
+const slugs = map[s.slug] ?? [];
 const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.title, provider: { '@type': 'EmploymentAgency', name: 'Aama Care' }, areaServed: 'Nepal', description: s.short };
 ---
 <Base title={`${s.title} in Nepal`} description={`${s.short} Trained, verified and supported by Aama Care in Kathmandu Valley and Pokhara.`} jsonLd={ld}>
@@ -28,6 +36,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.title
       <a class="btn primary" href="/contact/">Request a carer</a>
     </div>
   </div></section>
-  <section class="section alt"><div class="narrow"><h2>Questions about {s.title.toLowerCase()}</h2><Faq items={s.faqs} /></div></section>
+  <AcademyStrip slugs={slugs} title={`${s.title} carers trained at Aama Care Academy`} />
+  <Compare />
+  <section class="section"><div class="narrow"><h2>Questions about {s.title.toLowerCase()}</h2><Faq items={s.faqs} /></div></section>
   <CTA />
 </Base>
