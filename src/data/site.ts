@@ -9,6 +9,17 @@ export const site = {
   phoneDisplay: '+977 976-3785913',
   email: 'info@aamacare.com.np',
   address: 'Kathmandu, Nepal',
+  // Lead capture. Create a free Formspree form (formspree.io) or Web3Forms key and paste it here.
+  // Formspree: formEndpoint = 'https://formspree.io/f/xxxxxxx'. Web3Forms: formEndpoint = 'https://api.web3forms.com/submit' and formAccessKey = 'your-key'.
+  formEndpoint: '',
+  formAccessKey: '',
+  // Cloudflare Web Analytics token (dash.cloudflare.com > Analytics > Web Analytics) and Google Search Console verification code.
+  analyticsToken: '',
+  searchConsoleVerification: '',
+  // Company details shown in the footer when filled in.
+  registrationNo: '',
+  panNo: '',
+  leadEmail: 'aamacarepvtltd@gmail.com',
   social: { instagram: '', facebook: '', tiktok: '', linkedin: '' },
   verified: 'December 2026',
 };

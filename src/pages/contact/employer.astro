@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+<Base title="Employer enquiry: hire caregivers from Nepal" description="Hiring caregivers, nannies or domestic workers from Nepal? Tell Aama Care the country, role and number of workers. Workers never pay recruitment fees.">
+  <PageHero title="Hire caregivers from Nepal" eyebrow="Employer enquiry" lead="Tell us the country, the role and how many carers you need. We explain the legal route and next steps." crumbs={[['Contact', '/contact/'], ['Employer enquiry', '']]} />
+  <section class="section"><div class="wrap grid g2" style="align-items:start">
+    <LeadForm kind="employer" />
+    <div class="prose"><h2>What happens next</h2><ol class="step-list"><li>We reply with the legal route for your country.</li><li>We share how candidates are trained and vetted.</li><li>You interview and choose.</li></ol><p>See our <a href="/hire-from-nepal/">country guides</a> and <a href="/promise/">ethical promise</a>.</p></div>
+  </div></section>
+</Base>

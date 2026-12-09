@@ -15,5 +15,5 @@ import { branches, batchInfo } from '../../data/branches';
     <h2 style="margin-top:3rem">Our 18 branches</h2>
     <div class="grid g3">{branches.map((b) => <a class="card" href={`/academy/branches/${b.slug}/`}><h3>{b.city}</h3><p>{b.area}</p></a>)}</div>
   </div></section>
-  <CTA title="Train with Aama Care" text="Message us and we will tell you about the nearest branch and the next batch." />
+  <CTA href="/academy/enquire/" title="Train with Aama Care" text="Message us and we will tell you about the nearest branch and the next batch." />
 </Base>

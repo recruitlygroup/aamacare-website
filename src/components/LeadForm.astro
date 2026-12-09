@@ -1,0 +1,84 @@
+---
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { areas } from '../data/areas';
+import { branches } from '../data/branches';
+import { courses } from '../data/courses';
+import { countries } from '../data/countries';
+interface Props { kind?: 'family' | 'employer' | 'student'; presetService?: string; presetArea?: string; lang?: 'en' | 'ne'; }
+const { kind = 'family', presetService = '', presetArea = '', lang = 'en' } = Astro.props;
+const ne = lang === 'ne';
+const L = ne
+  ? { name: 'तपाईंको नाम', phone: 'फोन / WhatsApp नम्बर', email: 'इमेल (ऐच्छिक)', need: 'मलाई चाहिन्छ', area: 'क्षेत्र', hours: 'समय र सुरु हुने मिति', hoursPh: 'जस्तै: आइतबार–शुक्रबार, बिहान ८ देखि साँझ ५', more: 'अरू केही?', morePh: 'बच्चाको उमेर, भाषा, विशेष हेरचाह आवश्यकता', other: 'अन्य', consent: 'आमा केयरले मलाई सम्पर्क गर्न सक्छ भन्नेमा म सहमत छु।', send: 'अनुरोध पठाउनुहोस्' }
+  : { name: 'Your name', phone: 'Phone / WhatsApp number', email: 'Email (optional)', need: 'I need', area: 'Area', hours: 'Hours and start date', hoursPh: 'e.g. Mon–Fri, 8am–5pm, from January', more: 'Anything else?', morePh: "Children's ages, language needs, special care needs", other: 'Other', consent: 'I agree that Aama Care may contact me about this request.', send: kind === 'student' ? 'Send enquiry' : 'Send request' };
+const id = `lead-${kind}`;
+---
+<form class="request lead" id={id} data-kind={kind} data-endpoint={site.formEndpoint} data-key={site.formAccessKey} data-wa={site.whatsapp} data-email={site.leadEmail} data-lang={lang}>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+  <label>{L.name}<input name="name" required autocomplete="name" /></label>
+  <label>{L.phone}<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+977 98…" /></label>
+  <label>{L.email}<input name="email" type="email" autocomplete="email" /></label>
+
+  {kind === 'family' && <>
+    <label>{L.need}<select name="service">{services.map((s) => <option value={s.title} selected={s.slug === presetService}>{s.title}</option>)}</select></label>
+    <label>{L.area}<select name="area">{areas.map((a) => <option value={a.name} selected={a.slug === presetArea}>{a.name}, {a.district}</option>)}<option value="Other">{L.other}</option></select></label>
+    <label>{L.hours}<input name="hours" placeholder={L.hoursPh} /></label>
+  </>}
+
+  {kind === 'employer' && <>
+    <label>Company or household name<input name="organisation" /></label>
+    <label>Country<select name="country">{countries.map((c) => <option value={c.name}>{c.name}</option>)}<option value="Other">Other</option></select></label>
+    <label>Role<select name="role"><option>Live-in carer</option><option>Care home worker</option><option>Nanny</option><option>Domestic worker</option><option>Other</option></select></label>
+    <label>Number of carers needed<input name="number" type="number" min="1" /></label>
+    <label>Planned start date<input name="start" placeholder="e.g. March 2027" /></label>
+  </>}
+
+  {kind === 'student' && <>
+    <label>Preferred branch<select name="branch" id="f-branch">{branches.map((b) => <option value={b.name}>{b.city}</option>)}</select></label>
+    <label>Course<select name="course" id="f-course">{courses.map((c) => <option value={c.title} data-slug={c.slug}>{c.title}</option>)}</select></label>
+    <label>Preferred batch<select name="batch"><option>1st of the month</option><option>15th of the month</option></select></label>
+    <label>Preferred shift<select name="shift"><option>Morning 7:00 AM – 10:00 AM</option><option>Day 11:00 AM – 2:00 PM</option><option>Afternoon 2:30 PM – 5:30 PM</option></select></label>
+  </>}
+
+  <label>{L.more}<textarea name="notes" rows="3" placeholder={kind === 'family' ? L.morePh : ''}></textarea></label>
+  <label class="consent" style="display:flex;gap:.6rem;align-items:flex-start;font-weight:500"><input type="checkbox" name="consent" required style="width:auto;margin-top:.3rem" /><span>{L.consent} <a href="/privacy/">Privacy</a></span></label>
+  <button class="btn primary" type="submit">{L.send}</button>
+  <div class="note lead-out" role="status" hidden></div>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.lead').forEach((form) => {
+    const out = form.querySelector('.lead-out') as HTMLElement;
+    const params = new URLSearchParams(location.search);
+    const setSel = (name: string, key: string) => { const v = params.get(key); const el = form.querySelector(`[name="${name}"]`) as HTMLSelectElement | null; if (v && el) { const o = [...el.options].find((x) => x.dataset.slug === v || x.value.toLowerCase().includes(v.toLowerCase())); if (o) el.value = o.value; } };
+    setSel('branch', 'branch'); setSel('course', 'course');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      if (f.get('_gotcha')) return;
+      const kind = form.dataset.kind || 'family';
+      const data: Record<string, string> = { form: kind, page: location.href };
+      f.forEach((v, k) => { if (k !== '_gotcha' && k !== 'consent') data[k] = String(v); });
+      const lines = Object.entries(data).filter(([k]) => k !== 'page').map(([k, v]) => `${k}: ${v || '-'}`).join('\n');
+      const msg = `Hello Aama Care.\n${lines}`;
+      const wa = form.dataset.wa, email = form.dataset.email, endpoint = form.dataset.endpoint, key = form.dataset.key;
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      const fallback = () => {
+        out.hidden = false; out.style.whiteSpace = 'pre-line';
+        if (wa) { out.innerHTML = ''; const a = document.createElement('a'); a.className = 'btn primary'; a.target = '_blank'; a.rel = 'noopener'; a.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`; a.textContent = 'Send on WhatsApp'; out.append('Almost done. Tap to send your details on WhatsApp: ', a); window.open(a.href, '_blank', 'noopener'); }
+        else if (email) { window.location.href = `mailto:${email}?subject=${encodeURIComponent('Aama Care ' + kind + ' request')}&body=${encodeURIComponent(msg)}`; }
+        else out.textContent = 'Contact details are being set up. Your request:\n' + msg;
+      };
+      if (!endpoint) { fallback(); return; }
+      btn.disabled = true;
+      try {
+        const body: Record<string, string> = { ...data, subject: `Aama Care ${kind} request` };
+        if (key) body.access_key = key;
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error('bad');
+        form.reset(); out.hidden = false; out.style.whiteSpace = 'normal';
+        out.textContent = form.dataset.lang === 'ne' ? 'धन्यवाद। हामी छिट्टै तपाईंलाई सम्पर्क गर्छौं।' : 'Thank you. We have your request and will contact you soon.';
+        if (wa) { const a = document.createElement('a'); a.href = `https://wa.me/${wa}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Prefer WhatsApp? Message us.'; out.append(a); }
+      } catch { fallback(); } finally { btn.disabled = false; }
+    });
+  });
+</script>

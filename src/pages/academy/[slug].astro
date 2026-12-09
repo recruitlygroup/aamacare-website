@@ -23,5 +23,5 @@ const ld = { '@context': 'https://schema.org', '@type': 'Course', name: c.title,
     <p>This course is taught at all 18 branches: {branches.map((b, i) => <><a href={`/academy/branches/${b.slug}/`}>{b.city}</a>{i < branches.length - 1 ? ', ' : '.'}</>)}</p>
     <p class="note">Training does not guarantee a job or visa. Overseas rules change, so destination availability depends on each country's requirements at the time. Candidates never pay placement or recruitment fees for jobs through Aama Care.</p>
   </div></section>
-  <CTA title="Interested in this course?" text="Message us for the next batch and the nearest branch." />
+  <CTA href={`/academy/enquire/?course=${c.slug}`} title="Interested in this course?" text="Message us for the next batch and the nearest branch." />
 </Base>

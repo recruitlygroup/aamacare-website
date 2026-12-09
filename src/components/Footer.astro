@@ -49,7 +49,7 @@ const d = t[lang as 'en' | 'ne'];
       </div>
     </div>
     <div class="legal">
-      <span>© {new Date().getFullYear()} {site.legalName} All rights reserved.</span>
+      <span>© {new Date().getFullYear()} {site.legalName} All rights reserved.{site.registrationNo && <> Reg. no. {site.registrationNo}.</>}{site.panNo && <> PAN {site.panNo}.</>}</span>
       <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
     </div>
   </div>
