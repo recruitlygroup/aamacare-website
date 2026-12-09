@@ -5,7 +5,7 @@ import CTA from '../../components/CTA.astro';
 import { courses } from '../../data/courses';
 import { branches, batchInfo } from '../../data/branches';
 ---
-<Base title="Aama Care Academy: caregiver and nanny training in Nepal" description="Five caregiver and nanny courses taught at 18 Aama Care Academy branches across Nepal. New batches start on the 1st and 15th of every month.">
+<Base altPath="/ne/academy/" title="Aama Care Academy: caregiver and nanny training in Nepal" description="Five caregiver and nanny courses taught at 18 Aama Care Academy branches across Nepal. New batches start on the 1st and 15th of every month.">
   <PageHero title="Aama Care Academy" eyebrow="Training" lead="Five career-ready care courses, taught identically at 18 branches across Nepal." crumbs={[['Academy', '']]} />
   <section class="section"><div class="wrap">
     <div class="grid g3">{courses.map((c) => <a class="card" href={`/academy/${c.slug}/`}><span class="chip">{c.length} · {c.hours} hours</span><h3 style="margin-top:.6rem">{c.title}</h3><p>{c.summary}</p></a>)}</div>

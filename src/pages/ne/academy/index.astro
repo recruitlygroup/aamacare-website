@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CTA from '../../../components/CTA.astro';
+import { courses } from '../../../data/courses';
+import { branches } from '../../../data/branches';
+import { neCity, neCourse, neShifts, neStarts } from '../../../data/ne-academy';
+---
+<Base lang="ne" altPath="/academy/" title="आमा केयर एकेडेमी: नेपालमा केयरगिभर र नानी तालिम" description="नेपालभरका १८ शाखामा पाँच केयरगिभर र नानी पाठ्यक्रम। हरेक महिनाको १ र १५ गते नयाँ ब्याच।">
+  <PageHero title="आमा केयर एकेडेमी" eyebrow="तालिम" lead="नेपालभरका १८ शाखामा एकै खालका पाँच पाठ्यक्रम।" />
+  <section class="section"><div class="wrap">
+    <div class="grid g3">{courses.map((c) => <a class="card" href={`/ne/academy/${c.slug}/`}><span class="chip">{neCourse[c.slug].length}</span><h3 style="margin-top:.6rem">{neCourse[c.slug].title}</h3><p>{neCourse[c.slug].summary}</p></a>)}</div>
+    <h2 style="margin-top:3rem">ब्याच र समय</h2>
+    <p>{neStarts} आफूलाई मिल्ने समय छान्नुहोस्।</p>
+    <table class="simple"><thead><tr><th>समय</th><th>घण्टा</th></tr></thead><tbody>{neShifts.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+    <h2 style="margin-top:3rem">हाम्रा १८ शाखा</h2>
+    <div class="grid g3">{branches.map((b) => <a class="card" href={`/ne/academy/branches/${b.slug}/`}><h3>{neCity[b.slug]}</h3><p>{b.area}</p></a>)}</div>
+  </div></section>
+  <CTA lang="ne" title="आमा केयरसँग तालिम लिनुहोस्" text="हामीलाई सन्देश पठाउनुहोस्। नजिकको शाखा र अर्को ब्याचबारे बताउँछौं।" />
+</Base>

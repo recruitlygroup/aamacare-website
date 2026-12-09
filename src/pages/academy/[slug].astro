@@ -8,7 +8,7 @@ export function getStaticPaths() { return courses.map((c) => ({ params: { slug: 
 const { c } = Astro.props;
 const ld = { '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.summary, provider: { '@type': 'Organization', name: 'Aama Care Academy' } };
 ---
-<Base title={`${c.title} in Nepal`} description={`${c.summary} ${c.length} (${c.hours} hours) at 18 Aama Care Academy branches.`} jsonLd={ld}>
+<Base altPath={`/ne/academy/${c.slug}/`} title={`${c.title} in Nepal`} description={`${c.summary} ${c.length} (${c.hours} hours) at 18 Aama Care Academy branches.`} jsonLd={ld}>
   <PageHero title={c.title} eyebrow={`Aama Care Academy · ${c.length}`} lead={c.summary} crumbs={[['Academy', '/academy/'], [c.title, '']]} />
   <section class="section"><div class="narrow prose">
     <table class="simple"><tbody>

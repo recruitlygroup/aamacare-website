@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CTA from '../../../components/CTA.astro';
+import { courses } from '../../../data/courses';
+import { branches } from '../../../data/branches';
+import { neCity, neCourse, neStarts, neNote } from '../../../data/ne-academy';
+export function getStaticPaths() { return courses.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const n = neCourse[c.slug];
+---
+<Base lang="ne" altPath={`/academy/${c.slug}/`} title={`${n.title} | आमा केयर एकेडेमी`} description={`${n.summary} ${n.length}। १८ शाखामा उपलब्ध।`}>
+  <PageHero title={n.title} eyebrow={`आमा केयर एकेडेमी · ${n.length}`} lead={n.summary} />
+  <section class="section"><div class="narrow prose">
+    <table class="simple"><tbody>
+      <tr><td>अवधि</td><td>{n.length}</td></tr>
+      <tr><td>गन्तव्य</td><td>{n.destinations}</td></tr>
+      <tr><td>ब्याच</td><td>{neStarts}</td></tr>
+    </tbody></table>
+    <h2>तपाईंले के सिक्नुहुन्छ</h2><ul class="checklist">{n.learn.map((l) => <li>{l}</li>)}</ul>
+    <h2>कहाँ पढ्न पाइन्छ</h2>
+    <p>यो पाठ्यक्रम सबै १८ शाखामा पढाइन्छ: {branches.map((b, i) => <><a href={`/ne/academy/branches/${b.slug}/`}>{neCity[b.slug]}</a>{i < branches.length - 1 ? ', ' : '।'}</>)}</p>
+    <p class="note">{neNote}</p>
+  </div></section>
+  <CTA lang="ne" title="यो पाठ्यक्रममा रुचि छ?" text="अर्को ब्याच र नजिकको शाखाबारे हामीलाई सन्देश पठाउनुहोस्।" />
+</Base>

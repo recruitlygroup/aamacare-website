@@ -9,7 +9,7 @@ export function getStaticPaths() { return branches.map((b) => ({ params: { slug:
 const { b } = Astro.props;
 const ld = { '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: b.name, email: b.email, telephone: `+${site.whatsapp}`, address: { '@type': 'PostalAddress', streetAddress: b.area, addressLocality: b.city, addressCountry: 'NP' }, parentOrganization: { '@type': 'Organization', name: 'Aama Care' } };
 ---
-<Base title={`Caregiver and nanny training in ${b.city} | Aama Care Academy`} description={`Aama Care Academy ${b.city} branch at ${b.area}. Five caregiver and nanny courses, with new batches on the 1st and 15th of every month.`} jsonLd={ld}>
+<Base altPath={`/ne/academy/branches/${b.slug}/`} title={`Caregiver and nanny training in ${b.city} | Aama Care Academy`} description={`Aama Care Academy ${b.city} branch at ${b.area}. Five caregiver and nanny courses, with new batches on the 1st and 15th of every month.`} jsonLd={ld}>
   <PageHero title={`Aama Care Academy, ${b.city}`} eyebrow="Branch" lead={`Caregiver and nanny training at ${b.area}.`} crumbs={[['Academy', '/academy/'], [b.city, '']]} />
   <section class="section"><div class="wrap grid g2" style="align-items:start">
     <div class="prose">

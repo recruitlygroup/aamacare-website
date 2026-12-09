@@ -19,6 +19,7 @@ export const t = {
     nav: [
       ['सेवाहरू', '/ne/services/'],
       ['आमाबुबाको हेरचाह', '/ne/care-for-parents/'],
+      ['एकेडेमी', '/ne/academy/'],
       ['हाम्रो बारेमा', '/ne/about/'],
       ['प्रतिज्ञा', '/ne/promise/'],
       ['काम गर्नुहोस्', '/ne/work-with-us/'],

@@ -1,0 +1,33 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import CTA from '../../../../components/CTA.astro';
+import { courses } from '../../../../data/courses';
+import { branches } from '../../../../data/branches';
+import { neCity, neCourse, neShifts, neStarts, neNote } from '../../../../data/ne-academy';
+import { site, waLink } from '../../../../data/site';
+export function getStaticPaths() { return branches.map((b) => ({ params: { slug: b.slug }, props: { b } })); }
+const { b } = Astro.props;
+const city = neCity[b.slug];
+---
+<Base lang="ne" altPath={`/academy/branches/${b.slug}/`} title={`${city}मा केयरगिभर र नानी तालिम | आमा केयर एकेडेमी`} description={`आमा केयर एकेडेमी ${city} शाखा, ${b.area}। पाँच पाठ्यक्रम, हरेक महिनाको १ र १५ गते नयाँ ब्याच।`}>
+  <PageHero title={`आमा केयर एकेडेमी, ${city}`} eyebrow="शाखा" lead={`${b.area}मा केयरगिभर र नानी तालिम।`} />
+  <section class="section"><div class="wrap grid g2" style="align-items:start">
+    <div class="prose">
+      <h2>यस शाखाका पाठ्यक्रम</h2>
+      <ul class="checklist">{courses.map((c) => <li><a href={`/ne/academy/${c.slug}/`}><strong>{neCourse[c.slug].title}</strong></a> · {neCourse[c.slug].length}</li>)}</ul>
+      <h2>ब्याच र समय</h2>
+      <p>{neStarts}</p>
+      <ul class="checklist">{neShifts.map(([a, t]) => <li><strong>{a}:</strong> {t}</li>)}</ul>
+    </div>
+    <div class="card prose">
+      <h2>यस शाखालाई सम्पर्क गर्नुहोस्</h2>
+      <p><strong>ठेगाना:</strong> {b.area}, {city}</p>
+      <p><strong>फोन / WhatsApp:</strong> {site.phoneDisplay}</p>
+      <p><strong>इमेल:</strong> <a href={`mailto:${b.email}`}>{b.email}</a></p>
+      <p><a class="btn primary" href={waLink(`नमस्ते, ${city} शाखामा अर्को ब्याचबारे जान्न चाहन्थें।`)}>WhatsApp मा सोध्नुहोस्</a></p>
+    </div>
+  </div></section>
+  <section class="section alt"><div class="narrow"><p class="note">{neNote}</p></div></section>
+  <CTA lang="ne" title={`${city}मा तालिम सुरु गर्नुहोस्`} text="हामीलाई सन्देश पठाउनुहोस्। अर्को ब्याचबारे बताउँछौं।" />
+</Base>
