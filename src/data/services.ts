@@ -11,7 +11,7 @@ export const services: Service[] = [
     how: 'You tell us your children\'s ages, hours and language needs. We shortlist Aama-certified nannies, arrange interviews, and manage the contract and payroll.',
     faqs: [
       { q: 'Can I interview the nanny first?', a: 'Yes. We arrange an interview and a paid trial day before you decide.' },
-      { q: 'What if the nanny is sick or leaves?', a: 'With managed payroll we provide cover. Within the replacement period we find a new nanny at no extra placement fee.' },
+      { q: 'What if the nanny is sick or leaves?', a: 'With managed payroll we provide cover. Within 90 days of the start date we provide a free replacement (see our replacement guarantee).' },
     ],
   },
   {
