@@ -1,4 +1,5 @@
 export interface Country {
+  status?: 'open' | 'government-only' | 'paused';
   slug: string; name: string; flag: string; headline: string; summary: string;
   roles: string[]; payer: string; route: string[]; facts: string[]; watch: string[];
   sources: { label: string; url: string }[];
@@ -68,6 +69,33 @@ export const countries: Country[] = [
     sources: [
       { label: 'Croatia work permits for Nepali citizens (Total Croatia News)', url: 'https://total-croatia-news.com/news/croatia-work-permits-nepali-citizens/' },
       { label: 'Foreign workforce shift in Croatia (Croatia Week)', url: 'https://www.croatiaweek.com/croatia-sees-shift-in-foreign-workforce-as-nepalese-numbers-fall-and-filipinos-rise/' },
+    ],
+  },
+  {
+    slug: 'israel', name: 'Israel', flag: 'IL', status: 'government-only', headline: 'Caregivers from Nepal to Israel: how the government-to-government route works',
+    summary: 'Israel recruits Nepali caregivers through a government-to-government (G2G) agreement, not through private agencies. Employers cannot hire Nepali caregivers directly through an agency in Nepal.',
+    roles: ['Caregiver in long-term care facilities', 'Home-based caregiver'],
+    payer: 'Costs are set by the G2G process. Israel has said private agencies in Israel are legally entitled to charge workers service fees, while Nepal wants recruitment to stay free or worker-friendly. This is still under discussion.',
+    route: ['Israel\'s immigration authority sends a quota and demand letter to Nepal', 'Nepal\'s Department of Foreign Employment publishes a public notice within 40 days', 'Candidates apply and are selected through the government process', 'Visas and travel follow for selected workers'],
+    facts: ['The G2G agreement was signed in 2020; Israel had earlier stopped hiring Nepalis through agencies because of irregularities in the hiring process.', 'In 2026 Israel sent a new quota for about 2,300 more caregivers for long-term care facilities.', 'Nepal\'s cabinet approved new protocols covering agriculture and caregiving in January 2026.'],
+    watch: ['Private agencies, including Aama Care, cannot place workers in Israel under this route.', 'Fee arrangements for home-based caregivers were on hold in late 2026 while the two governments negotiated.', 'Training can help candidates prepare for the selection requirements.'],
+    sources: [
+      { label: 'Fees keep Nepal-Israel deals on hold (Kathmandu Post)', url: 'https://kathmandupost.com/national/2026/09/19/fees-keep-nepal-israel-farm-care-worker-deals-on-hold' },
+      { label: 'Israel to recruit 2,300 more caregivers (Kathmandu Post)', url: 'https://kathmandupost.com/national/2026/05/14/israel-to-recruit-2-300-more-nepali-caregivers-for-long-term-care-centres' },
+      { label: 'Nepal allows workers to Israel (Kathmandu Post)', url: 'https://kathmandupost.com/national/2026/01/05/nepal-allows-sending-workers-to-israel-s-agriculture-and-caregiving-sectors' },
+    ],
+  },
+  {
+    slug: 'canada', name: 'Canada', flag: 'CA', status: 'paused', headline: 'Canada\'s caregiver immigration pilots are paused: what employers and caregivers need to know',
+    summary: 'Canada\'s two Home Care Worker Immigration pilots, for child care and home support, are not accepting new applications. Intake is paused until 2030.',
+    roles: ['Home child care provider', 'Home support worker'],
+    payer: 'Employers in Canada normally pay for the hiring process. No new applications are being accepted under these pilots at present.',
+    route: ['Canada paused intake for both pilots from 31 March 2026 to 30 March 2030', 'Employers in Quebec use a different route that needs a Labour Market Impact Assessment', 'Check the official Canadian immigration site for any new pathways'],
+    facts: ['The pilots launched on 31 March 2025 and offer permanent residence to qualified home care workers with a job offer.', 'Both application streams (workers in Canada and applicants outside Canada) are closed.'],
+    watch: ['Do not pay anyone who promises a Canadian caregiver visa during the pause.', 'We will update this page if Canada reopens a caregiver pathway.'],
+    sources: [
+      { label: 'Home Care Worker Immigration pilots, employers (IRCC)', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/home-care-worker-immigration-pilots/employers.html' },
+      { label: 'Canada pauses home care worker PR pilots (Business Standard)', url: 'https://www.business-standard.com/immigration/canada-pauses-home-care-worker-pr-pilots-no-new-applications-in-2026-125122200185_1.html' },
     ],
   },
 ];

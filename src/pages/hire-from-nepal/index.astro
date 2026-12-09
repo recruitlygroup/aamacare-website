@@ -5,11 +5,11 @@ import CTA from '../../components/CTA.astro';
 import { countries } from '../../data/countries';
 import { site } from '../../data/site';
 ---
-<Base title="Hire caregivers and nannies from Nepal" description="A guide for employers hiring Nepali caregivers and nannies for Japan, Türkiye, Malta, Cyprus and Croatia, with the employer paying and workers paying nothing.">
+<Base title="Hire caregivers and nannies from Nepal" description="A guide for employers hiring Nepali caregivers and nannies for Japan, Türkiye, Malta, Cyprus and Croatia, plus where routes are government-only or paused.">
   <PageHero title="Hire caregivers from Nepal" eyebrow="For employers abroad" lead="Trained candidates, a zero-fee model for workers, and clear guidance on how each country's route works." crumbs={[['Hire from Nepal', '']]} />
   <section class="section"><div class="wrap">
     <div class="grid g3">
-      {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><span class="chip">{c.flag}</span><h3 style="margin-top:.6rem">{c.name}</h3><p>{c.summary}</p></a>)}
+      {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><span class="chip">{c.flag}</span>{c.status === 'government-only' && <span class="chip" style="margin-left:.4rem;background:#e7ecff;color:#1f2a5c">Government route only</span>}{c.status === 'paused' && <span class="chip" style="margin-left:.4rem;background:#fbe3dc;color:#8a2f1a">Paused</span>}<h3 style="margin-top:.6rem">{c.name}</h3><p>{c.summary}</p></a>)}
     </div>
     <div class="note" style="margin-top:2rem">Information on this section was last checked in {site.verified}. Immigration and labour rules change; always confirm current requirements with the relevant authority.</div>
   </div></section>

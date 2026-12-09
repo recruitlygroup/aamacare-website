@@ -140,9 +140,9 @@ const faqs = [
     <div class="wrap">
       <div class="eyebrow">For employers abroad</div>
       <h2>Hiring caregivers from Nepal?</h2>
-      <p class="lead">Guides to hiring Nepali carers for Japan, Türkiye, Malta, Cyprus and Croatia, with the employer paying the cost and workers paying nothing.</p>
+      <p class="lead">Guides to hiring Nepali carers in Japan, Türkiye, Malta, Cyprus and Croatia, and clear explanations of where routes are government-only or paused. The employer pays the cost and workers pay nothing.</p>
       <div class="grid g4" style="margin-top:1.8rem">
-        {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><h3>{c.name}</h3><p>{c.roles[0]}</p></a>)}
+        {countries.filter((c) => c.status !== 'paused').map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><h3>{c.name}</h3><p>{c.roles[0]}</p></a>)}
       </div>
     </div>
   </section>
