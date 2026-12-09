@@ -5,9 +5,9 @@ export const site = {
   tagline: 'Care like family.',
   url: 'https://aamacare.com',
   // Fill in: digits only with country code, e.g. '97798XXXXXXXX'
-  whatsapp: '',
-  phoneDisplay: '',
-  email: '',
+  whatsapp: '9779763785913',
+  phoneDisplay: '+977 976-3785913',
+  email: 'info@aamacare.com.np',
   address: 'Kathmandu, Nepal',
   social: { instagram: '', facebook: '', tiktok: '', linkedin: '' },
   verified: 'December 2026',
