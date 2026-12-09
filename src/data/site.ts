@@ -20,8 +20,8 @@ export const site = {
   registrationNo: '',
   panNo: '',
   // Supabase lead storage (optional). Project URL and PUBLISHABLE key only. Never put a secret/service key here.
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://qzcherrtnklpjgedwmmn.supabase.co',
+  supabaseKey: 'sb_publishable_Q_XejGzYnirNm4G34qMrxg_61470zLq',
   leadEmail: 'aamacarepvtltd@gmail.com',
   social: { instagram: '', facebook: '', tiktok: '', linkedin: '' },
   verified: 'December 2026',
