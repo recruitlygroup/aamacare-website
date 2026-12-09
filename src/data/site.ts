@@ -19,6 +19,9 @@ export const site = {
   // Company details shown in the footer when filled in.
   registrationNo: '',
   panNo: '',
+  // Supabase lead storage (optional). Project URL and PUBLISHABLE key only. Never put a secret/service key here.
+  supabaseUrl: '',
+  supabaseKey: '',
   leadEmail: 'aamacarepvtltd@gmail.com',
   social: { instagram: '', facebook: '', tiktok: '', linkedin: '' },
   verified: 'December 2026',

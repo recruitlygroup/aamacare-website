@@ -13,7 +13,7 @@ const L = ne
   : { name: 'Your name', phone: 'Phone / WhatsApp number', email: 'Email (optional)', need: 'I need', area: 'Area', hours: 'Hours and start date', hoursPh: 'e.g. Mon–Fri, 8am–5pm, from January', more: 'Anything else?', morePh: "Children's ages, language needs, special care needs", other: 'Other', consent: 'I agree that Aama Care may contact me about this request.', send: kind === 'student' ? 'Send enquiry' : 'Send request' };
 const id = `lead-${kind}`;
 ---
-<form class="request lead" id={id} data-kind={kind} data-endpoint={site.formEndpoint} data-key={site.formAccessKey} data-wa={site.whatsapp} data-email={site.leadEmail} data-lang={lang}>
+<form class="request lead" id={id} data-kind={kind} data-endpoint={site.formEndpoint} data-key={site.formAccessKey} data-sburl={site.supabaseUrl} data-sbkey={site.supabaseKey} data-wa={site.whatsapp} data-email={site.leadEmail} data-lang={lang}>
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
   <label>{L.name}<input name="name" required autocomplete="name" /></label>
   <label>{L.phone}<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+977 98…" /></label>
@@ -68,13 +68,23 @@ const id = `lead-${kind}`;
         else if (email) { window.location.href = `mailto:${email}?subject=${encodeURIComponent('Aama Care ' + kind + ' request')}&body=${encodeURIComponent(msg)}`; }
         else out.textContent = 'Contact details are being set up. Your request:\n' + msg;
       };
-      if (!endpoint) { fallback(); return; }
+      const sbUrl = form.dataset.sburl, sbKey = form.dataset.sbkey;
+      if (!endpoint && !(sbUrl && sbKey)) { fallback(); return; }
       btn.disabled = true;
-      try {
+      const jobs: Promise<Response>[] = [];
+      if (endpoint) {
         const body: Record<string, string> = { ...data, subject: `Aama Care ${kind} request` };
         if (key) body.access_key = key;
-        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
-        if (!r.ok) throw new Error('bad');
+        jobs.push(fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }));
+      }
+      if (sbUrl && sbKey) {
+        const { form: fk, name, phone, email: em, page, ...details } = data;
+        jobs.push(fetch(`${sbUrl.replace(/\/$/, '')}/rest/v1/leads`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: sbKey, Authorization: `Bearer ${sbKey}`, Prefer: 'return=minimal' }, body: JSON.stringify({ form: fk, name, phone, email: em || null, page, details }) }));
+      }
+      try {
+        const results = await Promise.allSettled(jobs);
+        const ok = results.some((r) => r.status === 'fulfilled' && r.value.ok);
+        if (!ok) throw new Error('bad');
         form.reset(); out.hidden = false; out.style.whiteSpace = 'normal';
         out.textContent = form.dataset.lang === 'ne' ? 'धन्यवाद। हामी छिट्टै तपाईंलाई सम्पर्क गर्छौं।' : 'Thank you. We have your request and will contact you soon.';
         if (wa) { const a = document.createElement('a'); a.href = `https://wa.me/${wa}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' Prefer WhatsApp? Message us.'; out.append(a); }
