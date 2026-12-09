@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CTA from '../../../components/CTA.astro';
+import { courses } from '../../../data/courses';
+import { branches, batchInfo } from '../../../data/branches';
+import { site, waLink } from '../../../data/site';
+export function getStaticPaths() { return branches.map((b) => ({ params: { slug: b.slug }, props: { b } })); }
+const { b } = Astro.props;
+const ld = { '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: b.name, email: b.email, telephone: `+${site.whatsapp}`, address: { '@type': 'PostalAddress', streetAddress: b.area, addressLocality: b.city, addressCountry: 'NP' }, parentOrganization: { '@type': 'Organization', name: 'Aama Care' } };
+---
+<Base title={`Caregiver and nanny training in ${b.city} | Aama Care Academy`} description={`Aama Care Academy ${b.city} branch at ${b.area}. Five caregiver and nanny courses, with new batches on the 1st and 15th of every month.`} jsonLd={ld}>
+  <PageHero title={`Aama Care Academy, ${b.city}`} eyebrow="Branch" lead={`Caregiver and nanny training at ${b.area}.`} crumbs={[['Academy', '/academy/'], [b.city, '']]} />
+  <section class="section"><div class="wrap grid g2" style="align-items:start">
+    <div class="prose">
+      <h2>Courses at this branch</h2>
+      <ul class="checklist">{courses.map((c) => <li><a href={`/academy/${c.slug}/`}><strong>{c.title}</strong></a> · {c.length} ({c.hours} hours)</li>)}</ul>
+      <h2>Batches and shifts</h2>
+      <p>{batchInfo.starts}</p>
+      <ul class="checklist">{batchInfo.shifts.map((s) => <li><strong>{s.name}:</strong> {s.time}</li>)}</ul>
+    </div>
+    <div class="card prose">
+      <h2>Contact this branch</h2>
+      <p><strong>Address:</strong> {b.area}, {b.city}</p>
+      <p><strong>Phone / WhatsApp:</strong> {site.phoneDisplay}</p>
+      <p><strong>Email:</strong> <a href={`mailto:${b.email}`}>{b.email}</a></p>
+      <p><a class="btn primary" href={waLink(`Hello, I would like to know about the next batch at the ${b.city} branch.`)}>Ask on WhatsApp</a></p>
+    </div>
+  </div></section>
+  <section class="section alt"><div class="narrow"><p class="note">Candidates never pay placement or recruitment fees for jobs through Aama Care. Training does not guarantee a job or visa.</p></div></section>
+  <CTA title={`Start training in ${b.city}`} text="Message us and we will tell you about the next batch." />
+</Base>

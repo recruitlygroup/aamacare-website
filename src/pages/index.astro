@@ -8,7 +8,7 @@ import { courses } from '../data/courses';
 
 const faqs = [
   { q: 'Do workers pay Aama Care any fee?', a: 'Never. Aama Care is paid by the families and employers who hire. Candidates never pay placement or recruitment fees.' },
-  { q: 'How are carers checked?', a: 'Every carer is identity-verified, interviewed, reference-checked and trained through the Aama Care certification ladder before we introduce them to you.' },
+  { q: 'How are carers checked?', a: 'Every carer is identity-verified, interviewed, reference-checked and trained through Aama Care Academy before we introduce them to you.' },
   { q: 'What happens if a carer is ill or does not suit us?', a: 'With managed payroll we arrange cover. If the match is not right within the replacement period, we find a new carer without another placement fee.' },
   { q: 'I live abroad. Can you look after my parents in Nepal?', a: 'Yes. We match a trained elderly carer and send regular updates to you by WhatsApp.' },
 ];
@@ -89,7 +89,7 @@ const faqs = [
         <h2>What you can count on</h2>
         <ul class="checklist">
           <li>Every carer is identity-checked and reference-verified before we introduce them.</li>
-          <li>Carers train in our Aama Care certification ladder, with a visible level on every profile.</li>
+          <li>Carers train at Aama Care Academy, and their training is shown on every profile.</li>
           <li>We never charge workers. Fair pay and clear contracts for every carer.</li>
           <li>One invoice, payroll and cover are handled by us with managed payroll.</li>
           <li>If it is not the right match, we replace the carer within the replacement period.</li>
@@ -128,9 +128,9 @@ const faqs = [
     <div class="wrap">
       <div class="eyebrow">Aama Care Academy</div>
       <h2>Carers who are trained, not just hired</h2>
-      <p class="lead">Our certification ladder takes carers from home helper to specialist, with the level shown on every profile.</p>
+      <p class="lead">Five courses taught at 18 branches across Nepal, with each carer's training shown on every profile.</p>
       <div class="grid g3" style="margin-top:1.8rem">
-        {courses.slice(0, 3).map((c) => <a class="card" href={`/academy/${c.slug}/`}><span class="chip">{c.level}</span><h3 style="margin-top:.6rem">{c.title}</h3><p>{c.summary}</p></a>)}
+        {courses.slice(0, 3).map((c) => <a class="card" href={`/academy/${c.slug}/`}><span class="chip">{c.length} · {c.hours} hours</span><h3 style="margin-top:.6rem">{c.title}</h3><p>{c.summary}</p></a>)}
       </div>
       <p style="margin-top:1.4rem"><a class="btn ghost" href="/academy/">See all courses</a></p>
     </div>

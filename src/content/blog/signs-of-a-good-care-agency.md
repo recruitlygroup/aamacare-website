@@ -12,7 +12,7 @@ Choosing an agency matters as much as choosing the carer. These signs help you d
 - **Workers pay nothing.** The family or employer pays for the service.
 - **A written contract** for both the client and the carer.
 - **Clear checks.** The agency explains how it verifies identity and references.
-- **Training you can see.** Certificates and levels are shown, not just claimed.
+- **Training you can see.** Certificates and completed courses are shown, not just claimed.
 - **A replacement policy** in writing.
 - **Open pricing** before you commit.
 - **A named contact** you can reach after placement.
