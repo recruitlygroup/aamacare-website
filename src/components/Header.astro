@@ -1,0 +1,53 @@
+---
+import { t } from '../data/i18n';
+import { site } from '../data/site';
+const { lang = 'en' } = Astro.props;
+const d = t[lang as 'en' | 'ne'];
+const current = Astro.url.pathname;
+---
+<style>
+  header { position: sticky; top: 0; z-index: 50; background: rgba(255,253,248,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; }
+  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--indigo); }
+  .logo svg { width: 38px; height: 38px; }
+  nav ul { display: flex; gap: 1.3rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+  nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--ink); }
+  nav a:hover, nav a[aria-current] { color: var(--terracotta); }
+  .right { display: flex; align-items: center; gap: .8rem; }
+  .lang { font-weight: 700; font-size: .9rem; text-decoration: none; border: 1.5px solid var(--line); padding: .35rem .8rem; border-radius: 999px; }
+  .menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 10px; padding: .45rem .7rem; font-size: 1rem; cursor: pointer; }
+  .btn.small { padding: .55rem 1.1rem; font-size: .92rem; }
+  @media (max-width: 1020px) {
+    .menu-btn { display: inline-block; }
+    nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: 1rem 4%; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; align-items: flex-start; gap: .9rem; }
+    .right .btn { display: none; }
+  }
+</style>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href={lang === 'ne' ? '/ne/' : '/'} aria-label={`${site.name} home`}>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F2A5C"/><path d="M14 46V30a18 18 0 0 1 36 0v16" fill="none" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="34" r="6" fill="#F2A93B"/></svg>
+      <span>Aama Care</span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        {d.nav.map(([label, href]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="right">
+      <a class="lang" href={d.switchTo} hreflang={lang === 'en' ? 'ne' : 'en'}>{d.switchLabel}</a>
+      <a class="btn primary small" href="/contact/">{d.cta}</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+<script>
+  const b = document.querySelector('.menu-btn');
+  const n = document.getElementById('nav');
+  b?.addEventListener('click', () => {
+    const open = n?.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

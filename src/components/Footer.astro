@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+import { t } from '../data/i18n';
+import { services } from '../data/services';
+import { countries } from '../data/countries';
+const { lang = 'en' } = Astro.props;
+const d = t[lang as 'en' | 'ne'];
+---
+<style>
+  footer { background: var(--indigo); color: #cfd5f5; padding: 3.5rem 0 1.5rem; }
+  .cols { display: grid; gap: 2rem; grid-template-columns: 1.4fr repeat(3, 1fr); }
+  footer h4 { color: #fff; font-family: var(--sans); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .8rem; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: .4rem; }
+  footer a { color: #cfd5f5; text-decoration: none; } footer a:hover { color: var(--marigold); }
+  .brand { font-family: var(--serif); color: #fff; font-size: 1.6rem; font-weight: 700; margin-bottom: .6rem; }
+  .legal { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2.4rem; padding-top: 1.2rem; font-size: .85rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+</style>
+<div class="pattern" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Aama Care</div>
+        <p>{d.footTag}</p>
+        <p>Ethical recruitment. Workers never pay fees.</p>
+        {site.phoneDisplay && <p>{site.phoneDisplay}</p>}
+        {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+        <p>{site.address}</p>
+      </div>
+      <div>
+        <h4>Care at home</h4>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}<li><a href="/areas/">Areas we serve</a></li></ul>
+      </div>
+      <div>
+        <h4>Hire from Nepal</h4>
+        <ul>{countries.map((c) => <li><a href={`/hire-from-nepal/${c.slug}/`}>{c.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About</a></li><li><a href="/promise/">The Aama Care Promise</a></li>
+          <li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/academy/">Academy</a></li><li><a href="/work-with-us/">Work with us</a></li>
+          <li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</span>
+      <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>

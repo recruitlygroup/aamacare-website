@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: p.data.title, datePublished: p.data.date.toISOString(), author: { '@type': 'Organization', name: 'Aama Care' }, description: p.data.description };
+---
+<Base title={p.data.title} description={p.data.description} ogType="article" jsonLd={ld}>
+  <PageHero title={p.data.title} eyebrow={p.data.category} crumbs={[['Blog', '/blog/'], [p.data.title, '']]} />
+  <section class="section"><article class="narrow prose"><Content /></article></section>
+  <CTA />
+</Base>

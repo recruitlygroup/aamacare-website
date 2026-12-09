@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { areas } from '../../data/areas';
+---
+<Base title="Areas we serve in Kathmandu Valley and Pokhara" description="Aama Care provides nannies, elderly carers and housekeepers across Kathmandu, Lalitpur, Bhaktapur and Pokhara.">
+  <PageHero title="Areas we serve" eyebrow="Where we work" lead="From Lazimpat to Bhaisepati, and Pokhara on request." crumbs={[['Areas', '']]} />
+  <section class="section"><div class="wrap grid g3">
+    {areas.map((a) => <a class="card" href={`/areas/${a.slug}/`}><span class="chip">{a.district}</span><h3 style="margin-top:.6rem">{a.name}</h3><p>{a.blurb}</p></a>)}
+  </div></section>
+  <CTA />
+</Base>

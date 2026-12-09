@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CTA from '../components/CTA.astro';
+const items = [
+  { q: 'Do carers pay Aama Care anything?', a: 'No. Workers never pay placement or recruitment fees. Families and employers pay for our service.' },
+  { q: 'How do you check carers?', a: 'We verify identity, interview candidates, check references, and train them through the Aama Care certification ladder.' },
+  { q: 'Can I interview a carer before hiring?', a: 'Yes. We arrange interviews and a paid trial.' },
+  { q: 'What is managed payroll?', a: 'The carer is employed through Aama Care and you pay us one monthly invoice. We handle salary, leave, contributions and cover.' },
+  { q: 'What if the carer is not a good match?', a: 'Tell us. Within the replacement period we find another carer without a new placement fee.' },
+  { q: 'Do you serve areas outside Kathmandu Valley?', a: 'We serve Kathmandu, Lalitpur and Bhaktapur, and Pokhara on request.' },
+  { q: 'I live abroad. Can you care for my parents in Nepal?', a: 'Yes. See care for parents in Nepal. We send regular updates to you and your family.' },
+  { q: 'Do you place carers overseas?', a: 'We train candidates and support employers abroad who hire Nepali caregivers, following the rules of Nepal and the destination country.' },
+];
+---
+<Base title="Frequently asked questions" description="Answers about Aama Care: fees, checks, payroll, replacement, care for parents in Nepal and hiring caregivers from Nepal.">
+  <PageHero title="Frequently asked questions" crumbs={[['FAQ', '']]} />
+  <section class="section"><div class="narrow"><Faq items={items} /></div></section>
+  <CTA />
+</Base>

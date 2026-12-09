@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+---
+<Base title="How Aama Care works" description="From request to start date: how we match, vet and support carers for your family, with managed payroll and replacement cover.">
+  <PageHero title="How it works" eyebrow="Simple and clear" lead="From your first message to your carer's first day." crumbs={[['How it works', '']]} />
+  <section class="section"><div class="narrow">
+    <ol class="step-list">
+      <li><strong>Tell us what you need.</strong> Service, area, hours, language, and anything specific about your family.</li>
+      <li><strong>We shortlist.</strong> We match trained, verified carers and share their level and experience.</li>
+      <li><strong>You interview.</strong> Meet the carers you like. We help with questions and a paid trial.</li>
+      <li><strong>We prepare the contract.</strong> Hours, duties, pay and leave in writing.</li>
+      <li><strong>The carer starts.</strong> We stay in touch and manage payroll if you choose that option.</li>
+      <li><strong>Cover and replacement.</strong> If the carer is ill or the match is not right, we step in.</li>
+    </ol>
+  </div></section>
+  <CTA />
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { site } from '../data/site';
+---
+<Base title="Request a carer" description="Tell Aama Care what you need and we reply with a shortlist of trained, verified carers in Kathmandu Valley and Pokhara.">
+  <PageHero title="Request a carer" eyebrow="Contact" lead="Tell us what you need. We reply with a shortlist." crumbs={[['Contact', '']]} />
+  <section class="section"><div class="wrap grid g2" style="align-items:start">
+    <RequestForm />
+    <div class="prose">
+      <h2>Prefer to talk?</h2>
+      {site.phoneDisplay && <p><strong>Phone / WhatsApp:</strong> {site.phoneDisplay}</p>}
+      {site.email && <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      <p><strong>Location:</strong> {site.address}</p>
+      <p>Employers abroad hiring caregivers from Nepal: mention the country, role and number of workers in your message.</p>
+    </div>
+  </div></section>
+</Base>

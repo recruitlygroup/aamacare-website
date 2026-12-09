@@ -1,0 +1,9 @@
+---
+import { site, waLink } from '../data/site';
+const href = waLink('Hello Aama Care, I would like to ask about a carer.');
+---
+<style>
+  .fab { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: .8rem 1.2rem; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.2); display: flex; gap: .5rem; align-items: center; }
+  .fab:hover { color: #fff; transform: translateY(-2px); }
+</style>
+{site.whatsapp && <a class="fab" href={href} rel="noopener" aria-label="Chat with us on WhatsApp">Chat on WhatsApp</a>}

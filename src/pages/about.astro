@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+---
+<Base title="About Aama Care" description="Aama Care is a Nepal-based care agency and training academy. We recruit ethically: families and employers pay, workers never do.">
+  <PageHero title="About Aama Care" eyebrow="Who we are" lead="Aama means mother. We are building the care agency we would want for our own families." crumbs={[['About', '']]} />
+  <section class="section"><div class="narrow prose">
+    <h2>What we do</h2>
+    <p>Aama Care is a care agency and training academy in Nepal. We train nannies, elderly carers and household staff, match them with families, and manage contracts and payroll so both sides are protected.</p>
+    <h2>How we are different</h2>
+    <ul class="checklist">
+      <li><strong>Ethical recruitment.</strong> Workers never pay placement fees. Families and employers pay for the service.</li>
+      <li><strong>Training first.</strong> Carers are certified through the Aama Care ladder, with their level shown openly.</li>
+      <li><strong>Managed payroll.</strong> One invoice for the family, fair and on-time pay for the carer.</li>
+      <li><strong>Close to home.</strong> We serve families in Nepal, and families abroad who need care for parents in Nepal.</li>
+    </ul>
+    <h2>Our training network</h2>
+    <p>We work with training institutes across Nepal to find and train carers, and we bring them into one certification standard.</p>
+  </div></section>
+  <CTA />
+</Base>

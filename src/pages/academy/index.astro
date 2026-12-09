@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { courses } from '../../data/courses';
+---
+<Base title="Aama Care Academy: caregiver training in Nepal" description="Certified home helper, nanny, elderly carer, newborn care and dementia care courses, plus Japan Kaigo preparation, from Aama Care Academy in Nepal.">
+  <PageHero title="Aama Care Academy" eyebrow="Training" lead="A certification ladder that takes carers from home helper to specialist, delivered with Nepal's training institutes." crumbs={[['Academy', '']]} />
+  <section class="section"><div class="wrap">
+    <div class="grid g3">{courses.map((c) => <a class="card" href={`/academy/${c.slug}/`}><span class="chip">{c.level}</span><h3 style="margin-top:.6rem">{c.title}</h3><p>{c.summary}</p></a>)}</div>
+    <h2 style="margin-top:3rem">The certification ladder</h2>
+    <table class="simple"><thead><tr><th>Level</th><th>Certificate</th><th>What it means for families</th></tr></thead><tbody>
+      <tr><td>Level 1</td><td>Certified Home Helper</td><td>Trained in hygiene, safety and household routines</td></tr>
+      <tr><td>Level 2</td><td>Certified Nanny or Elderly Carer</td><td>Trained in childcare or elderly care</td></tr>
+      <tr><td>Level 3</td><td>Specialist (newborn, dementia)</td><td>Extra training for higher-need care</td></tr>
+      <tr><td>Export track</td><td>Japan Kaigo Preparation</td><td>Language and skills preparation for care work in Japan</td></tr>
+    </tbody></table>
+  </div></section>
+  <CTA title="Train with Aama Care" text="Tell us about your training institute or your own experience." />
+</Base>

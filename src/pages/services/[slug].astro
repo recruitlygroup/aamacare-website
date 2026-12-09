@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import Faq from '../../components/Faq.astro';
+import { services } from '../../data/services';
+import { areas } from '../../data/areas';
+export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.title, provider: { '@type': 'EmploymentAgency', name: 'Aama Care' }, areaServed: 'Nepal', description: s.short };
+---
+<Base title={`${s.title} in Nepal`} description={`${s.short} Trained, verified and supported by Aama Care in Kathmandu Valley and Pokhara.`} jsonLd={ld}>
+  <PageHero title={`${s.title} in Nepal`} eyebrow="Care at home" lead={s.short} crumbs={[['Services', '/services/'], [s.title, '']]} />
+  <section class="section"><div class="wrap grid g2" style="align-items:start">
+    <div class="prose">
+      <h2>Who this is for</h2><p>{s.who}</p>
+      <h2>What the carer does</h2>
+      <ul class="checklist">{s.duties.map((d) => <li>{d}</li>)}</ul>
+      <h2>How it works</h2><p>{s.how}</p>
+      <h2>Available in</h2>
+      <p>{areas.map((a, i) => <><a href={`/areas/${a.slug}/`}>{a.name}</a>{i < areas.length - 1 ? ', ' : ''}</>)}</p>
+    </div>
+    <div class="card" style="position:sticky;top:90px">
+      <h3>Ask about {s.title.toLowerCase()}</h3>
+      <p>Tell us what you need and we reply with a shortlist.</p>
+      <a class="btn primary" href="/contact/">Request a carer</a>
+    </div>
+  </div></section>
+  <section class="section alt"><div class="narrow"><h2>Questions about {s.title.toLowerCase()}</h2><Faq items={s.faqs} /></div></section>
+  <CTA />
+</Base>

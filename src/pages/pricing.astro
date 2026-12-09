@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+---
+<Base title="Pricing" description="Two simple ways to hire with Aama Care: one-time placement or managed payroll. Request a quote for your family.">
+  <PageHero title="Pricing" eyebrow="Transparent from the start" lead="Pick a model, then request a quote based on the service, hours and area." crumbs={[['Pricing', '']]} />
+  <section class="section"><div class="wrap grid g2">
+    <div class="card"><span class="chip">Model 1</span><h3 style="margin-top:.6rem">Placement</h3>
+      <p>We recruit, train and match. You employ the carer directly. You pay a one-time placement fee, with a free replacement during the replacement period.</p>
+      <ul class="checklist"><li>Verified, certified carers</li><li>Interviews and trial arranged</li><li>Replacement within the replacement period</li></ul></div>
+    <div class="card"><span class="chip">Model 2</span><h3 style="margin-top:.6rem">Managed payroll</h3>
+      <p>The carer is employed through Aama Care. You pay one monthly invoice that covers salary, payroll compliance and cover days.</p>
+      <ul class="checklist"><li>Everything in Placement</li><li>Payroll, leave and statutory contributions handled</li><li>Cover when your carer is sick or on leave</li></ul></div>
+  </div>
+  <div class="narrow" style="margin-top:2rem"><p class="note">Workers never pay us any fee. Fees apply only to families and employers. Request a quote and we reply with the exact amount before you commit.</p></div></section>
+  <CTA title="Get a quote" text="Tell us what you need and we will send a clear quote." />
+</Base>

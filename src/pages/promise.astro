@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+---
+<Base title="The Aama Care Promise" description="Our commitments to families, employers and carers: verified carers, certified training, zero worker fees, fair pay and a replacement guarantee.">
+  <PageHero title="The Aama Care Promise" eyebrow="Our commitments" lead="What families, employers and carers can expect from us, in writing." crumbs={[['Promise', '']]} />
+  <section class="section"><div class="narrow prose">
+    <h2>To families and employers</h2>
+    <ul class="checklist">
+      <li>We only introduce carers whose identity and references we have verified.</li>
+      <li>Every carer completes Aama Care certification, and we show their level.</li>
+      <li>We are honest about availability and timing while we search.</li>
+      <li>We arrange interviews and a trial before you commit.</li>
+      <li>We prepare a clear written contract with hours, duties and leave.</li>
+      <li>We keep supporting you after the carer starts.</li>
+      <li>If the match is not right within the replacement period, we replace the carer without another placement fee.</li>
+    </ul>
+    <h2>To carers</h2>
+    <ul class="checklist">
+      <li>You never pay us a placement or recruitment fee.</li>
+      <li>You receive a written contract and fair, on-time pay.</li>
+      <li>You keep your own passport and documents at all times.</li>
+      <li>You can ask for a different placement if you are unsafe or mistreated.</li>
+      <li>We support your training and your career growth.</li>
+    </ul>
+    <p class="note">If you ever feel we have not kept this promise, tell us. Contact details are on our <a href="/contact/">contact page</a>.</p>
+  </div></section>
+  <CTA />
+</Base>

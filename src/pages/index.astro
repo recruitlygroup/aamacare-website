@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import Faq from '../components/Faq.astro';
+import { services } from '../data/services';
+import { countries } from '../data/countries';
+import { courses } from '../data/courses';
+
+const faqs = [
+  { q: 'Do workers pay Aama Care any fee?', a: 'Never. Aama Care is paid by the families and employers who hire. Candidates never pay placement or recruitment fees.' },
+  { q: 'How are carers checked?', a: 'Every carer is identity-verified, interviewed, reference-checked and trained through the Aama Care certification ladder before we introduce them to you.' },
+  { q: 'What happens if a carer is ill or does not suit us?', a: 'With managed payroll we arrange cover. If the match is not right within the replacement period, we find a new carer without another placement fee.' },
+  { q: 'I live abroad. Can you look after my parents in Nepal?', a: 'Yes. We match a trained elderly carer and send regular updates to you by WhatsApp.' },
+];
+---
+<Base
+  title="Trained nannies and elderly carers in Nepal"
+  description="Aama Care provides trained, verified nannies, elderly carers and household staff in Nepal. Ethical recruitment: workers never pay fees. Care like family."
+  altPath="/ne/"
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Aama Care', url: 'https://aamacare.com' }}
+>
+  <style>
+    .hero { background: var(--cream); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; padding: clamp(2.5rem, 6vw, 5rem) 0; }
+    .hero h1 em { font-style: normal; color: var(--terracotta); }
+    .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.6rem; }
+    .door { display: block; text-decoration: none; padding: 1.2rem 1.3rem; border-radius: 16px; border: 2px solid var(--indigo); color: var(--indigo); background: #fff; font-weight: 700; transition: .15s; }
+    .door small { display: block; font-weight: 500; color: var(--muted); margin-top: .2rem; }
+    .door.main { background: var(--indigo); color: #fff; } .door.main small { color: #cfd5f5; }
+    .door:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: inherit; } .door.main:hover { color: #fff; }
+    .trust { background: var(--indigo); color: #fff; }
+    .trust ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; list-style: none; padding: 1rem 0; margin: 0; }
+    .trust li { display: flex; gap: .6rem; align-items: center; font-weight: 600; font-size: .95rem; }
+    .trust li span { color: var(--marigold); font-size: 1.2rem; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .doors { grid-template-columns: 1fr; } .art { max-width: 380px; margin-inline: auto; } }
+  </style>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Nepal's ethical care agency</div>
+        <h1>Care like <em>family</em>, trained and verified.</h1>
+        <p class="lead">Nannies, elderly carers and household staff for homes in Nepal, and care for parents back home when you live abroad. Our carers never pay a fee. Families and employers do.</p>
+        <div class="doors">
+          <a class="door main" href="/contact/">Hire a carer<small>For families and employers</small></a>
+          <a class="door" href="/work-with-us/">Train and work with us<small>For carers and candidates</small></a>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 440 440" role="img" aria-label="A decorative doorway with a sun and marigold petals, a symbol of home">
+        <circle cx="220" cy="220" r="205" fill="#fde7bd"/>
+        <path d="M110 380V215a110 110 0 0 1 220 0v165z" fill="#1f2a5c"/>
+        <path d="M140 380V218a80 80 0 0 1 160 0v162z" fill="#2d3b7d"/>
+        <path d="M170 380V220a50 50 0 0 1 100 0v160z" fill="#fbf6ec"/>
+        <circle cx="220" cy="222" r="26" fill="#f2a93b"/>
+        <g fill="#c8553d"><circle cx="86" cy="96" r="16"/><circle cx="112" cy="70" r="12"/><circle cx="354" cy="92" r="16"/><circle cx="332" cy="64" r="11"/><circle cx="380" cy="330" r="14"/><circle cx="62" cy="320" r="13"/></g>
+        <g fill="#f2a93b"><circle cx="64" cy="140" r="9"/><circle cx="378" cy="150" r="9"/><circle cx="96" cy="372" r="9"/><circle cx="350" cy="384" r="9"/></g>
+        <path d="M60 396h320" stroke="#1f2a5c" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li><span>●</span> Workers never pay fees</li>
+        <li><span>●</span> Identity and references verified</li>
+        <li><span>●</span> Aama-certified training</li>
+        <li><span>●</span> Replacement guarantee</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="eyebrow">Care at home</div>
+      <h2>Find the right carer for your family</h2>
+      <p class="lead">Six ways we help families in Kathmandu Valley, Pokhara and beyond.</p>
+      <div class="grid g3" style="margin-top:1.8rem">
+        {services.map((s) => <a class="card" href={`/services/${s.slug}/`}><h3>{s.title}</h3><p>{s.short}</p></a>)}
+      </div>
+      <p style="margin-top:1.4rem"><a class="btn ghost" href="/areas/">See areas we serve</a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <div class="eyebrow">The Aama Care Promise</div>
+        <h2>What you can count on</h2>
+        <ul class="checklist">
+          <li>Every carer is identity-checked and reference-verified before we introduce them.</li>
+          <li>Carers train in our Aama Care certification ladder, with a visible level on every profile.</li>
+          <li>We never charge workers. Fair pay and clear contracts for every carer.</li>
+          <li>One invoice, payroll and cover are handled by us with managed payroll.</li>
+          <li>If it is not the right match, we replace the carer within the replacement period.</li>
+        </ul>
+        <a class="btn dark" href="/promise/">Read the full promise</a>
+      </div>
+      <div class="card" style="background:var(--indigo);color:#e9ecff;border:none">
+        <h3 style="color:#fff">How it works</h3>
+        <ol class="step-list" style="margin-top:1rem">
+          <li style="color:var(--ink)"><strong>Tell us your needs.</strong> Service, area, hours and language.</li>
+          <li style="color:var(--ink)"><strong>Meet your shortlist.</strong> Interview trained, verified carers.</li>
+          <li style="color:var(--ink)"><strong>Start with support.</strong> Contract, payroll and cover from us.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="abroad">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <div class="eyebrow">For Nepalis living abroad</div>
+        <h2>Your aama, in good hands while you're away</h2>
+        <p class="lead">A trained elderly carer at home, and updates for you and your family on WhatsApp.</p>
+        <a class="btn primary" href="/care-for-parents-in-nepal/">Care for parents in Nepal</a>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>Daily routines</h3><p>Meals, medicine reminders, walks and company.</p></div>
+        <div class="card"><h3>Regular updates</h3><p>Notes and photos shared with the whole family.</p></div>
+        <div class="card"><h3>One monthly payment</h3><p>Pay once. We handle the carer's salary and cover.</p></div>
+        <div class="card"><h3>Backup if sick</h3><p>We arrange a replacement so your parents are never alone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="academy">
+    <div class="wrap">
+      <div class="eyebrow">Aama Care Academy</div>
+      <h2>Carers who are trained, not just hired</h2>
+      <p class="lead">Our certification ladder takes carers from home helper to specialist, with the level shown on every profile.</p>
+      <div class="grid g3" style="margin-top:1.8rem">
+        {courses.slice(0, 3).map((c) => <a class="card" href={`/academy/${c.slug}/`}><span class="chip">{c.level}</span><h3 style="margin-top:.6rem">{c.title}</h3><p>{c.summary}</p></a>)}
+      </div>
+      <p style="margin-top:1.4rem"><a class="btn ghost" href="/academy/">See all courses</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">For employers abroad</div>
+      <h2>Hiring caregivers from Nepal?</h2>
+      <p class="lead">Guides to hiring Nepali carers for Japan, Türkiye, Malta, Cyprus and Croatia, with the employer paying the cost and workers paying nothing.</p>
+      <div class="grid g4" style="margin-top:1.8rem">
+        {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><h3>{c.name}</h3><p>{c.roles[0]}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="narrow">
+      <h2>Common questions</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CTA />
+</Base>

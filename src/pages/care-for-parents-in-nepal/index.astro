@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import Faq from '../../components/Faq.astro';
+const faqs = [
+  { q: 'How do I pay from abroad?', a: 'We invoice you monthly and confirm accepted payment options when you request care.' },
+  { q: 'How will I know my parents are okay?', a: 'The carer and our team send regular updates by WhatsApp to you and the family members you choose.' },
+  { q: 'What if the carer is sick?', a: 'We arrange cover so your parents are never without help.' },
+  { q: 'Can the carer take my parents to the doctor?', a: 'Yes. Carers can accompany your parents to appointments and follow the doctor\'s instructions. They do not replace medical professionals.' },
+];
+---
+<Base title="Care for your parents in Nepal while you live abroad" description="Trained elderly carers for parents in Nepal, with regular WhatsApp updates for family abroad, managed payroll and cover. Aama Care." altPath="/ne/">
+  <PageHero title="Your aama, in good hands while you're away" eyebrow="For Nepalis living abroad" lead="A trained, verified carer for your parents in Nepal, with updates for the whole family." crumbs={[['Care for parents in Nepal', '']]} />
+  <section class="section"><div class="wrap grid g2">
+    <div class="prose">
+      <h2>What your parents receive</h2>
+      <ul class="checklist"><li>Personal care and mobility support</li><li>Meals, hydration and medicine reminders as directed</li><li>Companionship, walks and hospital visits</li><li>Light housekeeping</li></ul>
+      <h2>What you receive</h2>
+      <ul class="checklist"><li>Regular updates and photos by WhatsApp</li><li>One monthly invoice, with salary and cover handled</li><li>A replacement if the carer is ill or the match is not right</li><li>A named contact at Aama Care</li></ul>
+    </div>
+    <div class="prose">
+      <h2>How it works</h2>
+      <ol class="step-list"><li>Tell us where your parents live and what help they need.</li><li>We match and introduce a trained elderly carer by video call.</li><li>The carer starts, and updates begin.</li></ol>
+    </div>
+  </div></section>
+  <section class="section alt"><div class="narrow"><h2>Questions from families abroad</h2><Faq items={faqs} /></div></section>
+  <CTA title="Start care for your parents" text="Tell us their area and needs. We reply with a plan." />
+</Base>

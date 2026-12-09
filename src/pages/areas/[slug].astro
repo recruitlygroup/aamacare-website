@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { areas } from '../../data/areas';
+import { services } from '../../data/services';
+export function getStaticPaths() { return areas.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+const near = areas.filter((x) => x.slug !== a.slug && x.district === a.district).slice(0, 4);
+---
+<Base title={`Nanny, carer and housekeeper in ${a.name}`} description={`Trained, verified nannies, elderly carers and housekeepers in ${a.name}, ${a.district}. ${a.blurb}`}>
+  <PageHero title={`Carers in ${a.name}`} eyebrow={a.district} lead={a.blurb} crumbs={[['Areas', '/areas/'], [a.name, '']]} />
+  <section class="section"><div class="wrap">
+    <div class="prose narrow" style="margin:0 0 2rem"><p>{a.note}</p><p>Aama Care matches carers to your home, hours and language, and handles contracts and payroll.</p></div>
+    <h2>Services in {a.name}</h2>
+    <div class="grid g3" style="margin-top:1.2rem">{services.map((s) => <a class="card" href={`/services/${s.slug}/`}><h3>{s.title}</h3><p>{s.short}</p></a>)}</div>
+    {near.length > 0 && <><h2 style="margin-top:2.4rem">Nearby areas</h2><p>{near.map((n, i) => <><a href={`/areas/${n.slug}/`}>{n.name}</a>{i < near.length - 1 ? ', ' : ''}</>)}</p></>}
+  </div></section>
+  <CTA title={`Need a carer in ${a.name}?`} />
+</Base>

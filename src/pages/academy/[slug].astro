@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { courses } from '../../data/courses';
+export function getStaticPaths() { return courses.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const ld = { '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.summary, provider: { '@type': 'Organization', name: 'Aama Care Academy' } };
+---
+<Base title={`${c.title} course in Nepal`} description={`${c.summary} ${c.level} at Aama Care Academy.`} jsonLd={ld}>
+  <PageHero title={c.title} eyebrow={`Aama Care Academy · ${c.level}`} lead={c.summary} crumbs={[['Academy', '/academy/'], [c.title, '']]} />
+  <section class="section"><div class="narrow prose">
+    <h2>Who it is for</h2><p>{c.for}</p>
+    <h2>What you learn</h2><ul class="checklist">{c.learn.map((l) => <li>{l}</li>)}</ul>
+    <p class="note">Course length, fees and intake dates are shared on request. Candidates never pay placement or recruitment fees for jobs through Aama Care.</p>
+  </div></section>
+  <CTA title="Interested in this course?" text="Contact us for the next intake and the full syllabus." />
+</Base>

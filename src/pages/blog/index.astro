@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Guides and news" description="Guides on hiring carers in Nepal, hiring caregivers from Nepal for Japan, Türkiye and Europe, and ethical recruitment.">
+  <PageHero title="Guides and news" eyebrow="Blog" crumbs={[['Blog', '']]} />
+  <section class="section"><div class="wrap grid g3">
+    {posts.map((p) => <a class="card" href={`/blog/${p.id}/`}><span class="chip">{p.data.category}</span><h3 style="margin-top:.6rem">{p.data.title}</h3><p>{p.data.description}</p></a>)}
+  </div></section>
+</Base>
