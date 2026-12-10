@@ -238,4 +238,43 @@ export const countries: Country[] = [
       { label: 'Family-care quotas allocated, click day 18 February (Italian Ministry of Labour)', url: 'https://lavoro.gov.it/notizie/pagine/flussi-2026-attribuite-le-quote-per-gli-ingressi-dei-lavoratori-nel-settore-dell-assistenza-familiare-click-day-il-18-febbraio' },
     ],
   },
+
+  {
+    slug: 'australia', name: 'Australia', flag: 'AU', status: 'preparing', headline: 'Hire Nepali aged care and disability support workers for Australia',
+    summary: 'Australia is short of aged care workers. Direct care roles are not on the standard skilled occupation list, so employers sponsor them through the Aged Care Industry Labour Agreement. Only approved aged care providers can use it, and workers need a relevant Certificate III or equivalent, a skills assessment and English.',
+    roles: ['Aged or disabled carer', 'Nursing support worker', 'Personal care assistant'],
+    payer: 'The Australian aged care provider is the sponsor. It nominates the worker and pays the sponsorship costs. Our approach is no recruitment fee for workers.',
+    route: [
+      'The Australian provider holds, or applies for, an Aged Care Industry Labour Agreement with the Department of Home Affairs',
+      'The provider nominates a named worker for one of the covered care occupations',
+      'The worker shows a relevant Certificate III or equivalent qualification, passes a skills assessment, and meets the English requirement',
+      'The worker applies for the Skills in Demand visa (subclass 482, Labour Agreement stream), or later the permanent Employer Nomination Scheme visa (subclass 186) where eligible',
+    ],
+    facts: [
+      'The Aged Care Industry Labour Agreement lets employers sponsor aged and disabled carers, nursing support workers and personal care assistants, roles that normally fall below the standard skill and salary levels.',
+      'The Australian health department says it is looking for a Certificate III minimum in a relevant field, which can be obtained overseas.',
+      'The occupations covered are Aged or Disabled Carer (423111), Nursing Support Worker (423312) and Personal Care Assistant (423313).',
+      'Home Affairs gives nominations and visa applications under the agreement priority processing, though skill, experience, English, health and character requirements still apply.',
+      'Published guidance from the agreement\'s launch period listed an English level of IELTS 5.0 (4.5 for culturally and linguistically diverse providers) and a minimum salary of AUD 51,222 or the market rate, whichever is higher. These figures change, so confirm the current ones.',
+    ],
+    watch: [
+      'These roles are not on the Core Skills Occupation List, so a worker cannot use the standard Skills in Demand route. The employer must hold the labour agreement.',
+      'A skills assessment decides whether an overseas qualification is accepted. A course taught in Nepal is not automatically recognised in Australia. Check with the assessing authority before promising anything.',
+      'Only Australian training providers can issue Australian qualifications. Describe Nepal-based courses as "based on" the Australian framework unless a registered Australian provider awards the qualification.',
+      'Confirm with Nepal\'s Department of Foreign Employment what approvals apply to Nepali workers going to Australia.',
+      'Do not promise visas, jobs or permanent residency. Decisions belong to the Australian authorities.',
+    ],
+    model: [
+      'Candidates pay no recruitment or placement fee.',
+      'English test preparation is a separate paid education service from Aama Care Academy, priced openly and never a condition of meeting an employer.',
+      'Candidates may use any recognised test provider.',
+      'We never hold passports or documents.',
+      'This route is in preparation. We do not place candidates in Australia until the legal and skills-assessment checks above are completed.',
+    ],
+    sources: [
+      { label: 'Aged care Industry Labour Agreement (Australian Department of Health)', url: 'https://www.health.gov.au/resources/webinars/aged-care-industry-labour-agreement' },
+      { label: 'Skills in Demand visa, subclass 482 (Department of Home Affairs)', url: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-skill-shortage-482' },
+      { label: 'Skilled visa pathways for carer roles (Australian Parliament document)', url: 'https://www.aph.gov.au/DocumentStore.ashx?id=7cd452cd-13e7-43da-804e-a8b56aa55bd2' },
+    ],
+  },
 ];
