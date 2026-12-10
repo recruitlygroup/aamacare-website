@@ -13,6 +13,22 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+-- If a "profiles" table already existed (for example from a Supabase starter), add what we need and
+-- remove any old policies on it, so nobody can read other people's emails or roles.
+alter table public.profiles add column if not exists email text;
+alter table public.profiles add column if not exists role text not null default 'employer';
+alter table public.profiles add column if not exists created_at timestamptz not null default now();
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'profiles_role_check' and conrelid = 'public.profiles'::regclass) then
+    alter table public.profiles add constraint profiles_role_check check (role in ('employer','admin'));
+  end if;
+end $$;
+do $$ declare p record; begin
+  for p in select policyname from pg_policies where schemaname = 'public' and tablename = 'profiles' loop
+    execute format('drop policy %I on public.profiles', p.policyname);
+  end loop;
+end $$;
+
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
