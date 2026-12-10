@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../data/site';
+---
+<Base title="Employer checklist: Nepal government approvals" description="A plain checklist for overseas employers hiring Nepali workers: demand letter, power of attorney, guarantee letter, agency agreement, contract, attestation and Nepal Department of Foreign Employment approval.">
+  <PageHero title="Employer checklist: Nepal approvals" eyebrow="For employers abroad" lead="Nepal regulates foreign hiring. Before any worker travels, the employer's documents must be attested and the Nepali agency must get approval from the Department of Foreign Employment (DoFE). This page explains the usual steps so you can prepare." crumbs={[['Hire from Nepal', '/hire-from-nepal/'], ['Employer approvals', '']]} />
+  <section class="section"><div class="narrow prose">
+    <div class="note">This is general guidance, not legal advice. Each Nepali embassy sets its own detailed rules, forms and fees, and Nepal is amending its foreign employment law. Always confirm with the Nepali embassy that covers your country and with a licensed agency.</div>
+
+    <h2>The usual order of steps</h2>
+    <ol class="step-list">
+      <li><strong>Work with a licensed Nepali agency.</strong> Nepali embassies advise employers to start the process through agencies licensed by Nepal's labour authorities. We confirm the licence before any paperwork starts.</li>
+      <li><strong>Prepare the demand document set.</strong> See the list below.</li>
+      <li><strong>Attest the documents in your country.</strong> Embassies commonly ask for attestation by the chamber of commerce or labour authority where the employer is registered, then by the foreign ministry.</li>
+      <li><strong>Embassy attestation.</strong> The Nepali embassy attests the demand. Some embassies now run this online.</li>
+      <li><strong>DoFE approval in Nepal.</strong> The licensed agency submits the attested documents to the Department of Foreign Employment for approval of the demand.</li>
+      <li><strong>Selection and labour approval.</strong> After you select workers, the agency applies for labour approval for each batch, linked to your demand.</li>
+      <li><strong>Visa, insurance and travel.</strong> The worker applies for the visa your country requires and travels once all approvals are in place.</li>
+    </ol>
+
+    <h2>Documents embassies usually ask for</h2>
+    <ul class="checklist">
+      <li><strong>Demand letter</strong> on company letterhead: job titles, numbers, salary, working hours, overtime, food, accommodation, insurance, air ticket, transport and visa arrangements.</li>
+      <li><strong>Power of attorney</strong> from the employer to the Nepali agency, with a stated validity period and both licence numbers where the embassy asks.</li>
+      <li><strong>Guarantee letter</strong> addressed to the Director General of the Department of Foreign Employment, confirming the legal terms of the recruitment.</li>
+      <li><strong>Agency (service) agreement</strong> between the employer and the Nepali agency.</li>
+      <li><strong>Sample employment contract</strong> between the employer and the worker, one for each job category, stating salary and benefits.</li>
+      <li><strong>Company proof:</strong> commercial registration, company profile and, where asked, proof that you are allowed to hire foreign workers.</li>
+      <li><strong>Agency proof:</strong> the Nepali agency's licence and registration documents.</li>
+    </ul>
+    <p>Some embassies also ask for extra items, such as a list of Nepali workers already employed, bank proof of salary payments, or a visit to company housing. Ask the embassy for its current list.</p>
+
+    <h2>What Nepal expects in the terms</h2>
+    <ul class="checklist">
+      <li>Clear written salary, hours and benefits that match the demand letter and the contract.</li>
+      <li>Insurance cover as the embassy and Nepali rules require.</li>
+      <li>No pass-through of recruitment costs to the worker where your country's law forbids it.</li>
+      <li>Workers must not be sent on to a third country during the contract period.</li>
+    </ul>
+
+    <h2>How Aama Care helps</h2>
+    <ul class="checklist">
+      <li>We tell you which route and documents apply to your country before you spend money.</li>
+      <li>We help prepare the demand document set and check it against the embassy's list.</li>
+      <li>We coordinate with the licensed Nepali agency and track the approval steps.</li>
+      <li>Candidates pay no recruitment or placement fee. Training and language courses are optional paid education, never a condition of meeting you.</li>
+    </ul>
+
+    <h2>Things to watch</h2>
+    <ul class="checklist">
+      <li>Nepal paused new permits for several West Asian countries in March 2026, and some routes resumed only in part. Check the current status for your destination.</li>
+      <li>A draft amendment to the Foreign Employment Act could change fees and approval steps. We update this page when it passes.</li>
+      <li>Never let anyone collect money from candidates for a job offer in your name.</li>
+    </ul>
+    <p>Last checked {site.verified}. Official information: Nepali embassy websites publish their own demand attestation instructions.</p>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://pk.nepalembassy.gov.np/pages/the-demand-certificate-2/" rel="noopener">Demand letter attestation (Embassy of Nepal, Islamabad)</a></li>
+      <li><a href="https://uk.nepalembassy.gov.np/pages/demand-letter-attestation/" rel="noopener">Demand letter attestation (Embassy of Nepal, London)</a></li>
+      <li><a href="https://sa.nepalembassy.gov.np/pages/the-demand-certificate-5/" rel="noopener">Recruiting manpower from Nepal (Embassy of Nepal, Riyadh)</a></li>
+      <li><a href="https://bh.nepalembassy.gov.np/content/8/recruitment-from-nepal/" rel="noopener">Recruitment from Nepal (Embassy of Nepal, Manama)</a></li>
+      <li><a href="https://kathmandupost.com/national/2026/08/18/nepal-to-set-new-migrant-recruitment-fees-after-revised-law" rel="noopener">Nepal to set new migrant recruitment fees after revised law (Kathmandu Post)</a></li>
+    </ul>
+  </div></section>
+  <CTA href="/contact/employer/" title="Need help preparing your documents?" text="Tell us your country and the role. We will send the document list for your embassy." />
+</Base>
