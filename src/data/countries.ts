@@ -277,4 +277,44 @@ export const countries: Country[] = [
       { label: 'Skilled visa pathways for carer roles (Australian Parliament document)', url: 'https://www.aph.gov.au/DocumentStore.ashx?id=7cd452cd-13e7-43da-804e-a8b56aa55bd2' },
     ],
   },
+
+  {
+    slug: 'new-zealand', name: 'New Zealand', flag: 'NZ', status: 'preparing', headline: 'Hire Nepali aged care and disability support workers for New Zealand',
+    summary: 'New Zealand employers can hire overseas care workers through the Accredited Employer Work Visa. Care workers who stay in the sector can later qualify for residence through the Care Workforce Work to Residence Visa. Only employers accredited by Immigration New Zealand can hire this way.',
+    roles: ['Aged or disabled carer', 'Residential care officer', 'Disability services officer', 'Nursing support worker', 'Personal care assistant'],
+    payer: 'The New Zealand employer must be accredited and must not pass recruitment costs on to Accredited Employer Work Visa workers. Our approach is no recruitment fee for workers.',
+    route: [
+      'The New Zealand employer holds accreditation with Immigration New Zealand',
+      'The employer completes a Job Check for the role and offers the worker full-time work',
+      'The worker shows the experience or qualification the role needs and applies for the Accredited Employer Work Visa',
+      'After 24 months in an eligible care job at the required pay rate, the worker may apply for the Care Workforce Work to Residence Visa, if they meet the age and other conditions',
+    ],
+    facts: [
+      'The Accredited Employer Work Visa needs an offer of full-time work from an accredited employer, and the worker must meet the skill requirements for the job.',
+      'Immigration New Zealand says a worker needs 2 years of relevant work experience or a level 4 or higher qualification on the New Zealand Qualifications Framework. Check the current rule for the exact role.',
+      'The employer must not pass recruitment costs on to the worker. This matches how Aama Care works.',
+      'The Care Workforce Work to Residence Visa lets eligible care workers apply for residence after 24 months of care work in New Zealand. The worker must be 55 or younger and paid at least the care workforce wage rate.',
+      'Eligible care jobs include aged or disabled carer, residential care officer, disability services officer, Māori health assistant (kaiawhina hauora), nursing support worker, personal care assistant and therapy aide.',
+      'From 1 June 2026, some workers in skill level 3 jobs may need to show proof of English. Check the current rule for each role.',
+    ],
+    watch: [
+      'Immigration New Zealand changes these rules often, and some instructions carry changed effective dates in 2026. Confirm the current rules and pay rate before advising anyone.',
+      'The employer must be accredited. Never place a worker with an employer that is not.',
+      'Do not promise residence. The care workforce route needs 24 months of eligible work and meeting every condition.',
+      'Confirm with Nepal\'s Department of Foreign Employment what approvals apply to Nepali workers going to New Zealand.',
+      'Do not promise visas or jobs. Decisions belong to Immigration New Zealand and the employer.',
+    ],
+    model: [
+      'Candidates pay no recruitment or placement fee.',
+      'English test preparation is a separate paid education service from Aama Care Academy, priced openly and never a condition of meeting an employer.',
+      'Candidates may use any recognised test provider.',
+      'We never hold passports or documents.',
+      'This route is in preparation. We do not place candidates in New Zealand until the legal checks above are completed.',
+    ],
+    sources: [
+      { label: 'Accredited Employer Work Visa (Immigration New Zealand)', url: 'https://www.immigration.govt.nz/aewv' },
+      { label: 'Care Workforce Work to Residence Visa (Immigration New Zealand)', url: 'https://www.immigration.govt.nz/visas/care-workforce-work-to-residence-visa' },
+      { label: 'Care workforce and transport sector pathway to residence (Immigration New Zealand)', url: 'https://www.immigration.govt.nz/live/resident-visas-to-live-in-new-zealand/skilled-residence-pathways-in-new-zealand/care-workforce-and-transport-sector-pathway-to-residence' },
+    ],
+  },
 ];
