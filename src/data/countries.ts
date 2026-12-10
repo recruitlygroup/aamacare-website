@@ -377,7 +377,7 @@ export const countries: Country[] = [
       'Most Nepali workers in Romania do general labour. Do not present Romania as a care-worker destination unless an employer has real care jobs.',
       'Demand for permits has been far higher than the quota in recent years, so applications can be refused or delayed. Never promise a place.',
       'Rules changed in 2026. Confirm the current process, fees and wages with a Romanian lawyer or the immigration authority.',
-      'Romania sits on the list of countries where Nepali workers have faced fraud. Never pay anyone for a job offer, and check the employer.',
+      'Never pay anyone for a job offer, and check that the employer is real and registered before a worker travels.',
       'Confirm with Nepal\'s Department of Foreign Employment which approvals apply under the bilateral agreement.',
     ],
     model: [
