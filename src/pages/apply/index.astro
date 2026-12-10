@@ -13,15 +13,17 @@ import PageHero from '../../components/PageHero.astro';
       <div class="note" id="lmsg" role="status" hidden></div>
     </form>
     <form class="request" id="pf" hidden style="margin-top:1rem">
+      <div><strong id="pct">Profile 0% complete</strong><div style="background:#eee;border-radius:99px;height:10px;margin-top:.4rem"><div id="bar" style="background:var(--marigold);height:10px;border-radius:99px;width:0"></div></div><small id="slots"></small></div>
       <label>Full name<input name="full_name" required autocomplete="name" /></label>
       <label>Phone or WhatsApp<input name="phone" required inputmode="tel" /></label>
       <label>Email<input name="email" type="email" /></label>
       <label>Current city<input name="current_city" /></label>
-      <label>Years of care or childcare experience<input name="experience_years" type="number" min="0" /></label>
-      <label>Skills<textarea name="skills" rows="3" placeholder="e.g. elderly care, dementia care, infant care, cooking"></textarea></label>
-      <label>Languages and level<input name="languages" placeholder="e.g. Nepali (native), English (basic), Bulgarian (none)" /></label>
+      <label>Years of care or childcare experience (required to apply)<input name="experience_years" type="number" min="0" /></label>
+      <label>Skills (required to apply)<textarea name="skills" rows="3" placeholder="e.g. elderly care, dementia care, infant care, cooking"></textarea></label>
+      <label>Languages and level (required to apply)<input name="languages" placeholder="e.g. Nepali (native), English (basic), Bulgarian (none)" /></label>
       <label class="consent" style="display:flex;gap:.6rem;font-weight:500"><input type="checkbox" name="has_certificate" style="width:auto;margin-top:.3rem" /><span>I hold a caregiver or nursing certificate</span></label>
       <label>Your CV (PDF or image, optional)<input name="cv" type="file" accept=".pdf,.png,.jpg,.jpeg" /></label>
+      <label class="consent" style="display:flex;gap:.6rem;align-items:flex-start;font-weight:500"><input type="checkbox" name="cv_share_consent" style="width:auto;margin-top:.3rem" /><span>Employers may see my CV if I am shortlisted. My CV may contain my phone number or email, so remove them first if you prefer.</span></label>
       <label id="msgl">Message to the team (optional)<textarea name="message" rows="3"></textarea></label>
       <label class="consent" style="display:flex;gap:.6rem;align-items:flex-start;font-weight:500"><input type="checkbox" name="share_consent" required style="width:auto;margin-top:.3rem" /><span>I agree that Aama Care may share my profile, without my phone, email or CV, with employers who are hiring. See the <a href="/privacy/">privacy policy</a>.</span></label>
       <div class="note">You never pay anyone to apply. Aama Care does not charge candidates a recruitment or placement fee. If anyone asks you for money for this job, tell us.</div>
@@ -49,9 +51,23 @@ import PageHero from '../../components/PageHero.astro';
     const { data } = await sb.from('candidates').select('*').eq('user_id', uid).maybeSingle();
     cand = data;
     const set = (k: string, v: any) => { const el = pf.elements.namedItem(k) as HTMLInputElement | null; if (el && v != null) el.value = v; };
-    if (cand) { ['full_name', 'phone', 'email', 'current_city', 'experience_years', 'skills', 'languages'].forEach((k) => set(k, cand[k])); (pf.elements.namedItem('has_certificate') as HTMLInputElement).checked = !!cand.has_certificate; (pf.elements.namedItem('share_consent') as HTMLInputElement).checked = !!cand.share_consent; }
+    if (cand) { ['full_name', 'phone', 'email', 'current_city', 'experience_years', 'skills', 'languages'].forEach((k) => set(k, cand[k])); (pf.elements.namedItem('has_certificate') as HTMLInputElement).checked = !!cand.has_certificate; (pf.elements.namedItem('share_consent') as HTMLInputElement).checked = !!cand.share_consent; (pf.elements.namedItem('cv_share_consent') as HTMLInputElement).checked = !!cand.cv_share_consent; }
     else set('email', u.email);
+    updateBar(); pf.addEventListener('input', updateBar);
+    const { count } = await sb.from('my_applications').select('id', { count: 'exact', head: true }).in('stage', ['applied', 'screened', 'shortlisted', 'interview', 'offer']);
+    $('slots').textContent = `You have ${count ?? 0} of 3 open applications.`;
   })();
+
+  function updateBar() {
+    const f = new FormData(pf);
+    const keys = ['full_name', 'phone', 'current_city', 'experience_years', 'skills', 'languages'];
+    let done = keys.filter((k) => String(f.get(k) || '').trim() !== '').length;
+    const total = keys.length + 2;
+    if (cand?.cv_path || (pf.elements.namedItem('cv') as HTMLInputElement).files?.length) done++;
+    if ((pf.elements.namedItem('has_certificate') as HTMLInputElement).checked) done++;
+    const pct = Math.round((done / total) * 100);
+    $('pct').textContent = `Profile ${pct}% complete`; ($('bar') as HTMLElement).style.width = pct + '%';
+  }
 
   login.addEventListener('submit', async (e) => {
     e.preventDefault(); const m = $('lmsg'); m.hidden = false; m.textContent = 'Sending…';
@@ -70,6 +86,7 @@ import PageHero from '../../components/PageHero.astro';
       skills: String(f.get('skills') || '').trim() || null, languages: String(f.get('languages') || '').trim() || null,
       has_certificate: (pf.elements.namedItem('has_certificate') as HTMLInputElement).checked,
       share_consent: (pf.elements.namedItem('share_consent') as HTMLInputElement).checked,
+      cv_share_consent: (pf.elements.namedItem('cv_share_consent') as HTMLInputElement).checked,
     };
     const file = (pf.elements.namedItem('cv') as HTMLInputElement).files?.[0];
     if (file) {

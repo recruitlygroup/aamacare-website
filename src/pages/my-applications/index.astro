@@ -17,6 +17,12 @@ import PageHero from '../../components/PageHero.astro';
   import { sb, requireUser, signOutButton, esc } from '../../lib/portal';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const labels: Record<string, string> = { applied: 'Application received', screened: 'Being reviewed by our team', shortlisted: 'Shortlisted: your profile was shared with the employer', interview: 'Interview stage', offer: 'Offer stage', placed: 'Placed', rejected: 'Not selected this time', withdrawn: 'Withdrawn' };
+  const STEPS: [string, string][] = [['applied', 'Applied'], ['screened', 'Reviewed'], ['shortlisted', 'Shortlisted'], ['interview', 'Interview'], ['offer', 'Offer'], ['placed', 'Placed']];
+  const tracker = (stage: string) => {
+    if (stage === 'rejected' || stage === 'withdrawn') return `<p><strong>${esc(labels[stage])}</strong></p>`;
+    const at = STEPS.findIndex((x) => x[0] === stage);
+    return `<ol style="display:flex;gap:.3rem;list-style:none;padding:0;margin:.6rem 0;flex-wrap:wrap">${STEPS.map((x, i) => `<li style="flex:1;min-width:70px;text-align:center;font-size:.8rem"><div style="height:8px;border-radius:99px;background:${i <= at ? 'var(--marigold)' : '#e5e5e5'}"></div>${esc(x[1])}</li>`).join('')}</ol>`;
+  };
   (async () => {
     const u = await requireUser();
     if (!u) { location.href = '/apply/'; return; }
@@ -28,7 +34,7 @@ import PageHero from '../../components/PageHero.astro';
     const box = $('list');
     if (error) { box.textContent = error.message; return; }
     box.innerHTML = (data || []).length ? (data || []).map((a: any) => `<div class="card"><span class="chip">${esc(labels[a.stage] || a.stage)}</span>
-      <h3 style="margin-top:.6rem">${esc(a.title)}</h3><p>${esc(a.org_name)} · ${esc(a.country || '')}</p>
+      <h3 style="margin-top:.6rem">${esc(a.title)}</h3><p>${esc(a.org_name)} · ${esc(a.country || '')}</p>${tracker(a.stage)}
       ${['applied', 'screened', 'shortlisted', 'interview'].includes(a.stage) ? `<p><button class="btn ghost" data-w="${esc(a.id)}">Withdraw</button></p>` : ''}</div>`).join('') : '<p>You have not applied yet.</p>';
     box.querySelectorAll<HTMLButtonElement>('[data-w]').forEach((b) => b.addEventListener('click', async () => {
       if (!confirm('Withdraw this application?')) return;

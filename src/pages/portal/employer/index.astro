@@ -110,9 +110,13 @@ import { countries } from '../../../data/countries';
     holder.innerHTML = (data || []).length ? `<div style="margin-top:.8rem">${(data || []).map((a: any) => `<div class="note" style="margin-bottom:.6rem">
       <strong>${esc(a.full_name)}</strong> · ${esc(a.current_city || '')} · ${esc(a.experience_years ?? '?')} yr · Certificate: ${a.has_certificate ? 'yes' : 'no'}<br>
       Skills: ${esc(a.skills || '')}<br>Languages: ${esc(a.languages || '')}<br>Stage: ${esc(a.stage)}${a.employer_decision ? ` · Your answer: ${esc(a.employer_decision)}` : ''}
-      <div style="margin-top:.5rem"><input data-dn="${esc(a.application_id)}" placeholder="Note for our team (optional)" value="${esc(a.employer_note || '')}" />
+      <div style="margin-top:.5rem">${a.cv_path ? `<button class="btn dark" data-cv="${esc(a.cv_path)}">View CV</button> ` : '<small>No CV shared.</small> '}<input data-dn="${esc(a.application_id)}" placeholder="Note for our team (optional)" value="${esc(a.employer_note || '')}" />
       <button class="btn ghost" data-dec="interested" data-app="${esc(a.application_id)}">Interested</button>
-      <button class="btn ghost" data-dec="not_suitable" data-app="${esc(a.application_id)}">Not suitable</button></div></div>`).join('')}<small>Contact details are shared by our team when you move to interview.</small></div>` : '<p style="margin-top:.6rem">No shortlisted candidates yet. Our team shortlists candidates after screening.</p>';
+      <button class="btn ghost" data-dec="not_suitable" data-app="${esc(a.application_id)}">Not suitable</button></div></div>`).join('')}<small>Contact details are shared by our team when you move to interview. CVs are shown only where the candidate agreed.</small></div>` : '<p style="margin-top:.6rem">No shortlisted candidates yet. Our team shortlists candidates after screening.</p>';
+    holder.querySelectorAll<HTMLButtonElement>('[data-cv]').forEach((b) => b.addEventListener('click', async () => {
+      const { data: s } = await sb.storage.from('candidate-cvs').createSignedUrl(b.dataset.cv!, 300);
+      if (s?.signedUrl) window.open(s.signedUrl, '_blank', 'noopener'); else alert('The CV could not be opened.');
+    }));
     holder.querySelectorAll<HTMLButtonElement>('[data-dec]').forEach((b) => b.addEventListener('click', async () => {
       const id = b.dataset.app!; const n = (holder.querySelector(`[data-dn="${id}"]`) as HTMLInputElement).value;
       const { error } = await sb.rpc('employer_decide', { p_id: id, p_decision: b.dataset.dec, p_note: n });

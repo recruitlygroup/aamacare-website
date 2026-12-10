@@ -6,6 +6,12 @@ import CTA from '../../components/CTA.astro';
 <Base title="Open vacancies" description="Verified vacancies from employers hiring through Aama Care. Candidates never pay a recruitment or placement fee.">
   <PageHero title="Open vacancies" eyebrow="For candidates" lead="Every employer here has been checked by our team. You never pay Aama Care a recruitment or placement fee." crumbs={[['Vacancies', '']]} />
   <section class="section"><div class="wrap">
+    <form id="filters" class="request" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:1.6rem" hidden>
+      <label>Search<input type="search" id="q" placeholder="Job title or employer" /></label>
+      <label>Country<select id="fc"><option value="">All countries</option></select></label>
+      <label>Type<select id="ft"><option value="">All types</option><option value="worker">Worker</option><option value="internship">Internship</option><option value="traineeship">Traineeship</option></select></label>
+    </form>
+    <p id="count" style="font-weight:600"></p>
     <div id="list" class="grid g3"><p>Loading…</p></div>
     <p style="margin-top:2rem">Not seeing a role that fits? <a href="/academy/enquire/">Tell us about yourself</a> and we will contact you when a match opens.</p>
   </div></section>
@@ -14,13 +20,27 @@ import CTA from '../../components/CTA.astro';
 <script>
   import { sb, esc, money } from '../../lib/portal';
   const box = document.getElementById('list') as HTMLElement;
+  const filters = document.getElementById('filters') as HTMLElement;
+  const q = document.getElementById('q') as HTMLInputElement, fc = document.getElementById('fc') as HTMLSelectElement, ft = document.getElementById('ft') as HTMLSelectElement;
+  let all: any[] = [];
+  const daysLeft = (d: string) => Math.ceil((new Date(d).getTime() - Date.now()) / 86400000);
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    const rows = all.filter((v) => (!term || `${v.title} ${v.org_name}`.toLowerCase().includes(term)) && (!fc.value || v.country === fc.value) && (!ft.value || v.type === ft.value));
+    (document.getElementById('count') as HTMLElement).textContent = `${rows.length} vacanc${rows.length === 1 ? 'y' : 'ies'}`;
+    box.innerHTML = rows.length ? rows.map((v) => `
+      <a class="card" href="/vacancies/view/?id=${esc(v.id)}"><span class="chip">${esc(v.type)}</span>${v.deadline && daysLeft(v.deadline) <= 7 ? `<span class="chip" style="margin-left:.4rem;background:#fbe3dc;color:#8a2f1a">Closing soon</span>` : ''}
+      <h3 style="margin-top:.6rem">${esc(v.title)}</h3>
+      <p>${esc(v.org_name)}<br>${esc([v.city, v.country].filter(Boolean).join(', '))}${v.openings ? ` · ${esc(v.openings)} opening(s)` : ''}</p>
+      <p>${esc(money(v))}${v.deadline ? `<br>Apply by ${esc(v.deadline)}` : ''}</p></a>`).join('') : '<p>No vacancies match. Try clearing a filter.</p>';
+  }
   (async () => {
     const { data, error } = await sb.from('public_vacancies').select('id,title,type,country,city,openings,deadline,salary_min,salary_max,currency,salary_period,org_name').order('published_at', { ascending: false });
     if (error) { box.innerHTML = '<p>Vacancies are not available right now. Please check back soon.</p>'; return; }
-    box.innerHTML = (data || []).length ? (data || []).map((v: any) => `
-      <a class="card" href="/vacancies/view/?id=${esc(v.id)}"><span class="chip">${esc(v.type)}</span>
-      <h3 style="margin-top:.6rem">${esc(v.title)}</h3>
-      <p>${esc(v.org_name)}<br>${esc([v.city, v.country].filter(Boolean).join(', '))}</p>
-      <p>${esc(money(v))}${v.deadline ? `<br>Apply by ${esc(v.deadline)}` : ''}</p></a>`).join('') : '<p>No public vacancies right now. New roles are added after our team verifies the employer.</p>';
+    all = data || [];
+    if (!all.length) { box.innerHTML = '<p>No public vacancies right now. New roles are added after our team verifies the employer.</p>'; return; }
+    [...new Set(all.map((v) => v.country).filter(Boolean))].sort().forEach((c) => fc.add(new Option(c, c)));
+    filters.hidden = false; render();
+    [q, fc, ft].forEach((el) => el.addEventListener('input', render));
   })();
 </script>
