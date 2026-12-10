@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<Base title="Employer portal" description="Sign in to post vacancies and track hiring with Aama Care." noindex={true}>
+  <PageHero title="Employer portal" eyebrow="For employers abroad" lead="Post your vacancies, see their status and work with our team. Every employer and every vacancy is reviewed before it goes live." crumbs={[['Employer portal', '']]} />
+  <section class="section"><div class="narrow">
+    <form class="request" id="login">
+      <label>Work email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com" /></label>
+      <button class="btn primary" type="submit">Email me a sign-in link</button>
+      <div class="note" id="msg" role="status" hidden></div>
+    </form>
+    <div id="signedin" hidden>
+      <p id="who"></p>
+      <p><a class="btn primary" id="go" href="/portal/employer/">Open my dashboard</a> <button class="btn ghost" id="out" type="button">Sign out</button></p>
+    </div>
+    <p style="margin-top:1.4rem;font-size:.95rem">No password needed. We send a one-time link to your email. New here? Enter your email and follow the link to create your employer profile. Prefer not to use the portal? <a href="/contact/employer/">Send us a request instead</a>.</p>
+  </div></section>
+</Base>
+<script>
+  import { sb, requireUser, signOutButton } from '../../lib/portal';
+  const form = document.getElementById('login') as HTMLFormElement;
+  const msg = document.getElementById('msg') as HTMLElement;
+  const box = document.getElementById('signedin') as HTMLElement;
+  (async () => {
+    const u = await requireUser();
+    if (u) {
+      form.hidden = true; box.hidden = false;
+      (document.getElementById('who') as HTMLElement).textContent = `Signed in as ${u.email}${u.role === 'admin' ? ' (admin)' : ''}.`;
+      (document.getElementById('go') as HTMLAnchorElement).href = u.role === 'admin' ? '/portal/admin/' : '/portal/employer/';
+      signOutButton(document.getElementById('out'));
+    }
+  })();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = String(new FormData(form).get('email') || '').trim();
+    msg.hidden = false; msg.textContent = 'Sending…';
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/portal/` } });
+    msg.textContent = error ? `Could not send the link: ${error.message}` : 'Check your email for the sign-in link. You can close this tab.';
+  });
+</script>

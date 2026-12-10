@@ -6,6 +6,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      filter: (page) => !page.includes('/portal/') && !page.includes('/vacancies/view/'),
       i18n: { defaultLocale: 'en', locales: { en: 'en', ne: 'ne' } },
     }),
   ],

@@ -1,0 +1,151 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { countries } from '../../../data/countries';
+---
+<Base title="Post a vacancy" description="Describe the job, requirements and terms. We review every vacancy before it goes live." noindex={true}>
+  <PageHero title="Post a vacancy" eyebrow="Employer portal" lead="Four short steps. Save a draft at any time. We review every vacancy before it goes live." crumbs={[['Employer portal', '/portal/'], ['Dashboard', '/portal/employer/'], ['Vacancy', '']]} />
+  <section class="section"><div class="narrow">
+    <p id="loading">Loading…</p>
+    <form class="request" id="vf" hidden>
+      <p id="stepper" style="font-weight:700;color:var(--indigo)"></p>
+
+      <fieldset data-step="1" class="step"><legend>1. Basics</legend>
+        <label>Job title<input name="title" required /></label>
+        <label>Type<select name="type"><option value="worker">Worker (care, domestic, nanny)</option><option value="internship">Internship</option><option value="traineeship">Traineeship</option></select></label>
+        <label>Country of work<select name="country">{countries.map((c) => <option>{c.name}</option>)}<option>Bulgaria</option><option>Other</option></select></label>
+        <label>City<input name="city" /></label>
+        <label>Number of openings<input name="openings" type="number" min="1" /></label>
+        <label>Planned start date<input name="start_date" type="date" /></label>
+        <label>Application deadline<input name="deadline" type="date" /></label>
+        <label>Contract length (months)<input name="contract_months" type="number" min="1" /></label>
+      </fieldset>
+
+      <fieldset data-step="2" class="step" hidden><legend>2. The role</legend>
+        <label>Description<textarea name="description" rows="5"></textarea></label>
+        <label>Main responsibilities (one per line)<textarea name="responsibilities" rows="5"></textarea></label>
+        <label>Weekly work schedule<textarea name="schedule" rows="3" placeholder="e.g. 5 days a week, 40 hours, one rest day"></textarea></label>
+      </fieldset>
+
+      <fieldset data-step="3" class="step" hidden><legend>3. Requirements</legend>
+        <label>Skills needed<textarea name="skills" rows="3"></textarea></label>
+        <label>Minimum years of experience<input name="min_experience_years" type="number" min="0" /></label>
+        <label>Education or certificate<input name="education" placeholder="e.g. caregiver certificate, nursing assistant" /></label>
+        <div><strong>Languages</strong><div id="langs"></div><button class="btn ghost" type="button" id="addlang">Add a language</button></div>
+      </fieldset>
+
+      <fieldset data-step="4" class="step" hidden><legend>4. Pay and conditions</legend>
+        <label>Currency<input name="currency" placeholder="EUR" /></label>
+        <label>Salary from<input name="salary_min" type="number" min="0" step="any" /></label>
+        <label>Salary to<input name="salary_max" type="number" min="0" step="any" /></label>
+        <label>Per<select name="salary_period"><option value="month">month</option><option value="hour">hour</option><option value="week">week</option></select></label>
+        <label>Accommodation<select name="accommodation"><option value="">Select</option><option>Provided free</option><option>Provided with a deduction</option><option>Allowance</option><option>Not provided</option></select></label>
+        <label>Food<select name="food"><option value="">Select</option><option>Provided free</option><option>Provided with a deduction</option><option>Allowance</option><option>Not provided</option></select></label>
+        <label>Local transport<select name="transport"><option value="">Select</option><option>Provided free</option><option>Allowance</option><option>Not provided</option></select></label>
+        <label>Flight ticket paid by<select name="ticket_paid_by"><option value="">Select</option><option>Employer</option><option>Shared</option><option>Not applicable</option></select></label>
+        <label>Visa and permit costs paid by<select name="visa_paid_by"><option value="">Select</option><option>Employer</option><option>Shared</option><option>Not applicable</option></select></label>
+        <label>Hiring route<select name="hiring_route"><option value="unsure">Not sure, advise me</option><option value="aama">Through Aama Care (full Nepal approvals)</option><option value="fast">Fast route (partner Recruitly Group)</option></select></label>
+        <label>Would you like this vacancy shown publicly?<select name="requested_visibility"><option value="private">No, keep it private (our team matches candidates)</option><option value="public">Yes, show it publicly once approved</option></select></label>
+        <label class="consent" style="display:flex;gap:.6rem;align-items:flex-start;font-weight:500"><input type="checkbox" name="no_fee_declaration" style="width:auto;margin-top:.3rem" /><span>I confirm that workers will not be asked to pay any recruitment or placement fee, and that the job, pay and conditions above are real and accurate.</span></label>
+      </fieldset>
+
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn ghost" type="button" id="prev">Back</button>
+        <button class="btn ghost" type="button" id="next">Next</button>
+        <button class="btn ghost" type="button" id="save">Save draft</button>
+        <button class="btn primary" type="button" id="submit">Submit for review</button>
+      </div>
+      <div class="note" id="msg" role="status" hidden></div>
+    </form>
+  </div></section>
+</Base>
+<style>
+  fieldset.step { border: 0; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  fieldset.step legend { font-family: var(--serif, inherit); font-size: 1.3rem; font-weight: 700; color: var(--indigo); margin-bottom: .6rem; }
+  .langrow { display: grid; grid-template-columns: 2fr 1.4fr 1.4fr auto; gap: .5rem; margin-bottom: .5rem; }
+  @media (max-width: 640px) { .langrow { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  import { sb, requireUser } from '../../../lib/portal';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const form = $('vf') as HTMLFormElement;
+  const steps = [...form.querySelectorAll<HTMLElement>('fieldset.step')];
+  const NUM = ['openings', 'contract_months', 'min_experience_years', 'salary_min', 'salary_max'];
+  const TXT = ['title', 'type', 'country', 'city', 'description', 'responsibilities', 'schedule', 'skills', 'education', 'currency', 'salary_period', 'accommodation', 'food', 'transport', 'ticket_paid_by', 'visa_paid_by', 'hiring_route', 'requested_visibility'];
+  const DATE = ['start_date', 'deadline'];
+  let step = 0; let orgId = ''; let uid = ''; let vacId = new URLSearchParams(location.search).get('id') || '';
+
+  const langRow = (l: any = {}) => {
+    const d = document.createElement('div'); d.className = 'langrow';
+    d.innerHTML = `<input class="l-name" placeholder="Language" value="${(l.name || '').replace(/"/g, '&quot;')}" />
+      <select class="l-level">${['Basic', 'Conversational', 'Fluent'].map((x) => `<option ${l.level === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      <select class="l-req"><option value="required" ${l.need === 'required' ? 'selected' : ''}>Required</option><option value="preferred" ${l.need === 'preferred' ? 'selected' : ''}>Preferred</option></select>
+      <button class="btn ghost" type="button">Remove</button>`;
+    (d.querySelector('button') as HTMLButtonElement).onclick = () => d.remove();
+    $('langs').appendChild(d);
+  };
+  $('addlang').onclick = () => langRow();
+
+  const show = () => {
+    steps.forEach((s, i) => (s.hidden = i !== step));
+    $('stepper').textContent = `Step ${step + 1} of ${steps.length}`;
+    ($('prev') as HTMLButtonElement).style.display = step === 0 ? 'none' : '';
+    ($('next') as HTMLButtonElement).style.display = step === steps.length - 1 ? 'none' : '';
+  };
+  $('prev').onclick = () => { step = Math.max(0, step - 1); show(); };
+  $('next').onclick = () => { step = Math.min(steps.length - 1, step + 1); show(); };
+
+  const collect = () => {
+    const row: any = {};
+    const f = new FormData(form);
+    TXT.forEach((k) => { row[k] = String(f.get(k) || '').trim() || (k === 'type' ? 'worker' : null); });
+    NUM.forEach((k) => { const v = String(f.get(k) || '').trim(); row[k] = v === '' ? null : Number(v); });
+    DATE.forEach((k) => { row[k] = String(f.get(k) || '') || null; });
+    row.hiring_route = row.hiring_route || 'unsure';
+    row.requested_visibility = row.requested_visibility || 'private';
+    row.no_fee_declaration = (form.elements.namedItem('no_fee_declaration') as HTMLInputElement).checked;
+    row.languages = [...document.querySelectorAll('.langrow')].map((r) => ({
+      name: (r.querySelector('.l-name') as HTMLInputElement).value.trim(),
+      level: (r.querySelector('.l-level') as HTMLSelectElement).value,
+      need: (r.querySelector('.l-req') as HTMLSelectElement).value,
+    })).filter((l) => l.name);
+    return row;
+  };
+
+  async function persist(status: 'draft' | 'pending_review') {
+    const msg = $('msg'); msg.hidden = false; msg.textContent = 'Saving…';
+    const row = collect();
+    if (status === 'pending_review') {
+      const missing = ['title', 'country', 'description', 'responsibilities'].filter((k) => !row[k]);
+      if (missing.length || !row.openings) { msg.textContent = 'Please fill in the title, country, openings, description and responsibilities before submitting.'; return; }
+      if (!row.no_fee_declaration) { msg.textContent = 'Please tick the confirmation about recruitment fees in step 4.'; return; }
+    }
+    row.status = status;
+    const res = vacId ? await sb.from('vacancies').update(row).eq('id', vacId).select('id').single()
+      : await sb.from('vacancies').insert({ ...row, org_id: orgId, created_by: uid }).select('id').single();
+    if (res.error) { msg.textContent = res.error.message; return; }
+    vacId = res.data.id;
+    if (status === 'pending_review') { msg.textContent = 'Submitted. Our team will review it and you will see the result on your dashboard.'; setTimeout(() => (location.href = '/portal/employer/'), 1500); }
+    else { msg.textContent = 'Draft saved.'; history.replaceState(null, '', `?id=${vacId}`); }
+  }
+  $('save').onclick = () => persist('draft');
+  $('submit').onclick = () => persist('pending_review');
+
+  (async () => {
+    const u = await requireUser();
+    if (!u) { location.href = '/portal/'; return; }
+    uid = u.id;
+    const { data: org } = await sb.from('organizations').select('id,status').eq('owner_id', uid).maybeSingle();
+    if (!org) { location.href = '/portal/employer/'; return; }
+    orgId = org.id;
+    if (vacId) {
+      const { data: v } = await sb.from('vacancies').select('*').eq('id', vacId).maybeSingle();
+      if (!v) { $('loading').textContent = 'Vacancy not found.'; return; }
+      [...TXT, ...NUM, ...DATE].forEach((k) => { const el = form.elements.namedItem(k) as HTMLInputElement | null; if (el && v[k] != null) el.value = v[k]; });
+      (form.elements.namedItem('no_fee_declaration') as HTMLInputElement).checked = !!v.no_fee_declaration;
+      (v.languages || []).forEach((l: any) => langRow(l));
+    }
+    if (!$('langs').children.length) langRow();
+    $('loading').hidden = true; form.hidden = false; show();
+  })();
+</script>

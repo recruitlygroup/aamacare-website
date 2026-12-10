@@ -1,0 +1,100 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+---
+<Base title="Admin review" description="Review employers and vacancies." noindex={true}>
+  <PageHero title="Admin review" eyebrow="Aama Care team" lead="Verify employers and approve vacancies before they go live." crumbs={[['Employer portal', '/portal/'], ['Admin', '']]} />
+  <section class="section"><div class="wrap">
+    <p id="loading">Loading…</p>
+    <div id="main" hidden>
+      <p style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><span id="who"></span><button class="btn ghost" id="out" type="button">Sign out</button></p>
+      <p><button class="btn dark" data-tab="vac">Vacancies to review</button> <button class="btn ghost" data-tab="org">Employers to verify</button> <button class="btn ghost" data-tab="all">All vacancies</button></p>
+      <div id="list" class="grid g2"></div>
+    </div>
+  </div></section>
+</Base>
+<script>
+  import { sb, requireUser, signOutButton, esc, nl, statusLabel, money } from '../../../lib/portal';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  let tab = 'vac';
+  (async () => {
+    const u = await requireUser();
+    if (!u) { location.href = '/portal/'; return; }
+    if (u.role !== 'admin') { $('loading').textContent = 'This area is for the Aama Care team.'; return; }
+    $('who').textContent = `Signed in as ${u.email}`; signOutButton($('out'));
+    $('loading').hidden = true; $('main').hidden = false;
+    document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+      tab = b.dataset.tab!;
+      document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((x) => (x.className = x === b ? 'btn dark' : 'btn ghost'));
+      render();
+    }));
+    render();
+  })();
+
+  async function render() {
+    const box = $('list'); box.innerHTML = 'Loading…';
+    if (tab === 'org') return renderOrgs(box);
+    let q = sb.from('vacancies').select('*, organizations(name,status,country,website,registration_no)').order('updated_at', { ascending: false });
+    if (tab === 'vac') q = q.eq('status', 'pending_review');
+    const { data, error } = await q;
+    if (error) { box.textContent = error.message; return; }
+    box.innerHTML = (data || []).length ? (data || []).map((v: any) => `
+      <div class="card"><span class="chip">${esc(statusLabel[v.status])}</span> <span class="chip">${esc(v.visibility)}</span>
+      <h3 style="margin-top:.6rem">${esc(v.title)}</h3>
+      <p><strong>${esc(v.organizations?.name)}</strong> (${esc(statusLabel[v.organizations?.status] || '')}) · ${esc([v.city, v.country].filter(Boolean).join(', '))} · ${esc(v.openings || '?')} opening(s) · ${esc(v.type)}</p>
+      <details><summary>Full details</summary>
+        <p>${nl(v.description)}</p><p><strong>Responsibilities</strong><br>${nl(v.responsibilities)}</p>
+        <p><strong>Schedule:</strong> ${esc(v.schedule)}<br><strong>Skills:</strong> ${esc(v.skills)}<br><strong>Experience:</strong> ${esc(v.min_experience_years ?? '')} years · <strong>Education:</strong> ${esc(v.education)}</p>
+        <p><strong>Languages:</strong> ${esc((v.languages || []).map((l: any) => `${l.name} (${l.level}, ${l.need})`).join('; '))}</p>
+        <p><strong>Pay:</strong> ${esc(money(v))}<br><strong>Accommodation:</strong> ${esc(v.accommodation)} · <strong>Food:</strong> ${esc(v.food)} · <strong>Transport:</strong> ${esc(v.transport)}<br><strong>Ticket:</strong> ${esc(v.ticket_paid_by)} · <strong>Visa:</strong> ${esc(v.visa_paid_by)}<br><strong>Route:</strong> ${esc(v.hiring_route)} · <strong>Requested visibility:</strong> ${esc(v.requested_visibility)}<br><strong>No-fee declaration:</strong> ${v.no_fee_declaration ? 'Yes' : 'No'}</p>
+      </details>
+      ${v.admin_note ? `<p><strong>Last note:</strong> ${esc(v.admin_note)}</p>` : ''}
+      ${v.status === 'pending_review' ? `<p>
+        <select data-vis="${esc(v.id)}"><option value="private" ${v.requested_visibility === 'private' ? 'selected' : ''}>Approve as private</option><option value="public" ${v.requested_visibility === 'public' ? 'selected' : ''}>Approve as public</option></select>
+        <button class="btn primary" data-approve="${esc(v.id)}">Approve</button>
+        <button class="btn ghost" data-changes="${esc(v.id)}">Request changes</button>
+        <button class="btn ghost" data-reject="${esc(v.id)}">Reject</button></p>` : ''}
+      </div>`).join('') : '<p>Nothing here.</p>';
+    box.querySelectorAll<HTMLButtonElement>('[data-approve]').forEach((b) => b.addEventListener('click', async () => {
+      const id = b.dataset.approve!; const vis = (box.querySelector(`[data-vis="${id}"]`) as HTMLSelectElement).value;
+      const { data: v } = await sb.from('vacancies').select('organizations(status)').eq('id', id).single() as any;
+      if (v?.organizations?.status !== 'verified' && !confirm('This employer is not verified. Approve anyway?')) return;
+      await act('vacancies', id, { status: 'approved', visibility: vis, admin_note: null });
+    }));
+    box.querySelectorAll<HTMLButtonElement>('[data-changes]').forEach((b) => b.addEventListener('click', () => note('vacancies', b.dataset.changes!, 'changes_requested')));
+    box.querySelectorAll<HTMLButtonElement>('[data-reject]').forEach((b) => b.addEventListener('click', () => note('vacancies', b.dataset.reject!, 'rejected')));
+  }
+
+  async function renderOrgs(box: HTMLElement) {
+    const { data, error } = await sb.from('organizations').select('*').in('status', ['pending', 'changes_requested']).order('created_at', { ascending: false });
+    if (error) { box.textContent = error.message; return; }
+    box.innerHTML = (data || []).length ? (data || []).map((o: any) => `
+      <div class="card"><span class="chip">${esc(statusLabel[o.status])}</span>
+      <h3 style="margin-top:.6rem">${esc(o.name)}</h3>
+      <p>${esc([o.city, o.country].filter(Boolean).join(', '))}<br>Registration no: ${esc(o.registration_no || 'not given')}<br>Website: ${esc(o.website || 'not given')}<br>Contact: ${esc(o.contact_name)}, ${esc(o.contact_phone)}</p>
+      <p>${nl(o.about)}</p>
+      <p data-docs="${esc(o.id)}">${(o.documents || []).length ? 'Documents: ' : 'No documents uploaded.'}</p>
+      <p><button class="btn primary" data-verify="${esc(o.id)}">Verify</button> <button class="btn ghost" data-ochanges="${esc(o.id)}">Request changes</button> <button class="btn ghost" data-oreject="${esc(o.id)}">Reject</button></p></div>`).join('') : '<p>No employers waiting.</p>';
+    for (const o of data || []) {
+      const holder = box.querySelector(`[data-docs="${o.id}"]`) as HTMLElement;
+      for (const path of o.documents || []) {
+        const { data: s } = await sb.storage.from('org-documents').createSignedUrl(path, 600);
+        if (s?.signedUrl) { const a = document.createElement('a'); a.href = s.signedUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = path.split('/').pop()!.replace(/^\d+-/, ''); holder.append(a, ' '); }
+      }
+    }
+    box.querySelectorAll<HTMLButtonElement>('[data-verify]').forEach((b) => b.addEventListener('click', () => act('organizations', b.dataset.verify!, { status: 'verified', admin_note: null })));
+    box.querySelectorAll<HTMLButtonElement>('[data-ochanges]').forEach((b) => b.addEventListener('click', () => note('organizations', b.dataset.ochanges!, 'changes_requested')));
+    box.querySelectorAll<HTMLButtonElement>('[data-oreject]').forEach((b) => b.addEventListener('click', () => note('organizations', b.dataset.oreject!, 'rejected')));
+  }
+
+  async function note(table: string, id: string, status: string) {
+    const n = prompt(status === 'rejected' ? 'Reason for rejecting (shown to the employer):' : 'What should the employer change? (shown to the employer)');
+    if (n === null) return;
+    await act(table, id, { status, admin_note: n.trim() || null });
+  }
+  async function act(table: string, id: string, patch: any) {
+    const { error } = await sb.from(table).update(patch).eq('id', id);
+    if (error) alert(error.message);
+    render();
+  }
+</script>

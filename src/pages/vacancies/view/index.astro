@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { site } from '../../../data/site';
+---
+<Base title="Vacancy" description="Vacancy details from a verified employer." noindex={true}>
+  <PageHero title="Vacancy" eyebrow="Open vacancy" lead="Read the details, then tell us you are interested. You never pay a recruitment or placement fee." crumbs={[['Vacancies', '/vacancies/'], ['Details', '']]} />
+  <section class="section"><div class="narrow prose" id="v" data-wa={site.whatsapp}><p>Loading…</p></div></section>
+</Base>
+<script>
+  import { sb, esc, nl, money } from '../../../lib/portal';
+  const box = document.getElementById('v') as HTMLElement;
+  (async () => {
+    const id = new URLSearchParams(location.search).get('id');
+    const { data: v } = id ? await sb.from('public_vacancies').select('*').eq('id', id).maybeSingle() : { data: null };
+    if (!v) { box.innerHTML = '<p>This vacancy is no longer available. <a href="/vacancies/">See open vacancies</a>.</p>'; return; }
+    document.title = `${v.title} | Aama Care`;
+    const wa = box.dataset.wa;
+    const msg = encodeURIComponent(`Hello Aama Care, I am interested in the vacancy "${v.title}" (${v.org_name}).`);
+    box.innerHTML = `
+      <h2>${esc(v.title)}</h2>
+      <p><strong>${esc(v.org_name)}</strong> · ${esc([v.city, v.country].filter(Boolean).join(', '))} · ${esc(v.openings || '')} opening(s)</p>
+      <ul class="checklist">
+        <li>Pay: ${esc(money(v))}</li>
+        <li>Contract: ${v.contract_months ? esc(v.contract_months) + ' months' : 'Not stated'}</li>
+        <li>Start date: ${esc(v.start_date || 'Not stated')}${v.deadline ? ` · Apply by ${esc(v.deadline)}` : ''}</li>
+        <li>Accommodation: ${esc(v.accommodation || 'Not stated')} · Food: ${esc(v.food || 'Not stated')} · Transport: ${esc(v.transport || 'Not stated')}</li>
+        <li>Flight ticket paid by: ${esc(v.ticket_paid_by || 'Not stated')} · Visa and permit costs paid by: ${esc(v.visa_paid_by || 'Not stated')}</li>
+      </ul>
+      <h3>About the job</h3><p>${nl(v.description)}</p>
+      <h3>Responsibilities</h3><p>${nl(v.responsibilities)}</p>
+      ${v.schedule ? `<h3>Schedule</h3><p>${nl(v.schedule)}</p>` : ''}
+      <h3>Requirements</h3>
+      <p>${nl(v.skills)}</p>
+      <p>${v.min_experience_years != null ? `Experience: at least ${esc(v.min_experience_years)} year(s). ` : ''}${v.education ? `Education: ${esc(v.education)}.` : ''}</p>
+      ${(v.languages || []).length ? `<ul class="checklist">${v.languages.map((l: any) => `<li>${esc(l.name)}: ${esc(l.level)} (${esc(l.need)})</li>`).join('')}</ul>` : ''}
+      <div class="note">Candidates pay no recruitment or placement fee to Aama Care. Never pay anyone for this job. Nothing here guarantees a visa or a job.</div>
+      <p style="margin-top:1.4rem">${wa ? `<a class="btn primary" href="https://wa.me/${esc(wa)}?text=${msg}">I am interested (WhatsApp)</a> ` : ''}<a class="btn ghost" href="/academy/enquire/">Send an enquiry</a></p>`;
+  })();
+</script>

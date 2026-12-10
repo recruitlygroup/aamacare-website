@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+---
+<Base title="Open vacancies" description="Verified vacancies from employers hiring through Aama Care. Candidates never pay a recruitment or placement fee.">
+  <PageHero title="Open vacancies" eyebrow="For candidates" lead="Every employer here has been checked by our team. You never pay Aama Care a recruitment or placement fee." crumbs={[['Vacancies', '']]} />
+  <section class="section"><div class="wrap">
+    <div id="list" class="grid g3"><p>Loading…</p></div>
+    <p style="margin-top:2rem">Not seeing a role that fits? <a href="/academy/enquire/">Tell us about yourself</a> and we will contact you when a match opens.</p>
+  </div></section>
+  <CTA href="/portal/" title="Hiring from Nepal?" text="Employers can post a vacancy in the portal. We review every one." />
+</Base>
+<script>
+  import { sb, esc, money } from '../../lib/portal';
+  const box = document.getElementById('list') as HTMLElement;
+  (async () => {
+    const { data, error } = await sb.from('public_vacancies').select('id,title,type,country,city,openings,deadline,salary_min,salary_max,currency,salary_period,org_name').order('published_at', { ascending: false });
+    if (error) { box.innerHTML = '<p>Vacancies are not available right now. Please check back soon.</p>'; return; }
+    box.innerHTML = (data || []).length ? (data || []).map((v: any) => `
+      <a class="card" href="/vacancies/view/?id=${esc(v.id)}"><span class="chip">${esc(v.type)}</span>
+      <h3 style="margin-top:.6rem">${esc(v.title)}</h3>
+      <p>${esc(v.org_name)}<br>${esc([v.city, v.country].filter(Boolean).join(', '))}</p>
+      <p>${esc(money(v))}${v.deadline ? `<br>Apply by ${esc(v.deadline)}` : ''}</p></a>`).join('') : '<p>No public vacancies right now. New roles are added after our team verifies the employer.</p>';
+  })();
+</script>

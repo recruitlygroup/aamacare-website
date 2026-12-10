@@ -1,0 +1,103 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { countries } from '../../../data/countries';
+---
+<Base title="Employer dashboard" description="Your company profile and vacancies." noindex={true}>
+  <PageHero title="Employer dashboard" eyebrow="Employer portal" lead="Set up your company, then post vacancies. We review each one before it goes live." crumbs={[['Employer portal', '/portal/'], ['Dashboard', '']]} />
+  <section class="section"><div class="wrap" id="app">
+    <p id="loading">Loading…</p>
+    <div id="main" hidden>
+      <p style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><span id="who"></span><button class="btn ghost" id="out" type="button">Sign out</button></p>
+
+      <h2>Your company</h2>
+      <div id="orgstatus"></div>
+      <form class="request" id="orgform">
+        <label>Company name<input name="name" required /></label>
+        <label>Country<select name="country" required>{countries.map((c) => <option>{c.name}</option>)}<option>Bulgaria</option><option>Other</option></select></label>
+        <label>City<input name="city" /></label>
+        <label>Website<input name="website" type="url" placeholder="https://" /></label>
+        <label>Company registration number<input name="registration_no" /></label>
+        <label>Contact person<input name="contact_name" required /></label>
+        <label>Contact phone or WhatsApp<input name="contact_phone" required /></label>
+        <label>About the company<textarea name="about" rows="3"></textarea></label>
+        <label>Registration documents (PDF or image, optional but speeds up verification)<input name="docs" type="file" multiple accept=".pdf,.png,.jpg,.jpeg" /></label>
+        <div id="docslist" style="font-size:.9rem"></div>
+        <button class="btn primary" type="submit">Save company</button>
+        <div class="note" id="orgmsg" role="status" hidden></div>
+      </form>
+
+      <h2 style="margin-top:2.4rem">Your vacancies</h2>
+      <p><a class="btn primary" id="newvac" href="/portal/employer/vacancy/">Post a new vacancy</a></p>
+      <div id="vaclist" class="grid g2"></div>
+    </div>
+  </div></section>
+</Base>
+<script>
+  import { sb, requireUser, signOutButton, esc, statusLabel } from '../../../lib/portal';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  let org: any = null; let uid = '';
+  (async () => {
+    const u = await requireUser();
+    if (!u) { location.href = '/portal/'; return; }
+    if (u.role === 'admin') { location.href = '/portal/admin/'; return; }
+    uid = u.id;
+    $('who').textContent = `Signed in as ${u.email}`;
+    signOutButton($('out'));
+    $('loading').hidden = true; $('main').hidden = false;
+    await loadOrg(); await loadVacancies();
+  })();
+
+  async function loadOrg() {
+    const { data } = await sb.from('organizations').select('*').eq('owner_id', uid).maybeSingle();
+    org = data;
+    const form = $('orgform') as HTMLFormElement;
+    if (org) {
+      for (const k of ['name', 'country', 'city', 'website', 'registration_no', 'contact_name', 'contact_phone', 'about']) {
+        const el = form.elements.namedItem(k) as HTMLInputElement | null; if (el) el.value = org[k] || '';
+      }
+      $('orgstatus').innerHTML = `<div class="note"><strong>${esc(statusLabel[org.status])}.</strong> ${org.status === 'verified' ? 'You can submit vacancies for review.' : 'You can write vacancies now. You can submit them once your company is verified.'}${org.admin_note ? `<br>Note from our team: ${esc(org.admin_note)}` : ''}</div>`;
+      $('docslist').textContent = org.documents?.length ? `${org.documents.length} document(s) uploaded.` : '';
+    } else {
+      $('orgstatus').innerHTML = '<div class="note">Fill in your company details to get started.</div>';
+      ($('newvac') as HTMLAnchorElement).style.display = 'none';
+    }
+  }
+
+  $('orgform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement; const msg = $('orgmsg'); msg.hidden = false; msg.textContent = 'Saving…';
+    const f = new FormData(form);
+    const row: any = {};
+    for (const k of ['name', 'country', 'city', 'website', 'registration_no', 'contact_name', 'contact_phone', 'about']) row[k] = String(f.get(k) || '').trim() || null;
+    const docs: string[] = [...(org?.documents || [])];
+    const files = (form.elements.namedItem('docs') as HTMLInputElement).files;
+    if (files) for (const file of Array.from(files)) {
+      const path = `${uid}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, '_')}`;
+      const up = await sb.storage.from('org-documents').upload(path, file);
+      if (up.error) { msg.textContent = `Could not upload ${file.name}: ${up.error.message}`; return; }
+      docs.push(path);
+    }
+    row.documents = docs;
+    const res = org ? await sb.from('organizations').update(row).eq('id', org.id) : await sb.from('organizations').insert({ ...row, owner_id: uid });
+    if (res.error) { msg.textContent = `Could not save: ${res.error.message}`; return; }
+    msg.textContent = 'Saved.'; await loadOrg(); await loadVacancies();
+  });
+
+  async function loadVacancies() {
+    const box = $('vaclist');
+    if (!org) { box.innerHTML = ''; return; }
+    const { data, error } = await sb.from('vacancies').select('id,title,status,visibility,country,city,openings,admin_note,updated_at').eq('org_id', org.id).order('updated_at', { ascending: false });
+    if (error) { box.textContent = error.message; return; }
+    box.innerHTML = (data || []).length ? (data || []).map((v: any) => `
+      <div class="card"><span class="chip">${esc(statusLabel[v.status])}</span>${v.status === 'approved' ? `<span class="chip" style="margin-left:.4rem">${v.visibility === 'public' ? 'Public' : 'Private'}</span>` : ''}
+      <h3 style="margin-top:.6rem">${esc(v.title || 'Untitled vacancy')}</h3>
+      <p>${esc([v.city, v.country].filter(Boolean).join(', '))}${v.openings ? ` · ${esc(v.openings)} opening(s)` : ''}</p>
+      ${v.admin_note ? `<p><strong>Note from our team:</strong> ${esc(v.admin_note)}</p>` : ''}
+      <p>${['draft', 'changes_requested'].includes(v.status) ? `<a class="btn ghost" href="/portal/employer/vacancy/?id=${esc(v.id)}">Edit</a>` : ''}
+      ${v.status === 'approved' ? `<button class="btn ghost" data-close="${esc(v.id)}">Close vacancy</button>` : ''}
+      ${v.status === 'draft' ? `<button class="btn ghost" data-del="${esc(v.id)}">Delete</button>` : ''}</p></div>`).join('') : '<p>No vacancies yet.</p>';
+    box.querySelectorAll<HTMLButtonElement>('[data-close]').forEach((b) => b.addEventListener('click', async () => { await sb.from('vacancies').update({ status: 'closed' }).eq('id', b.dataset.close!); loadVacancies(); }));
+    box.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((b) => b.addEventListener('click', async () => { if (confirm('Delete this draft?')) { await sb.from('vacancies').delete().eq('id', b.dataset.del!); loadVacancies(); } }));
+  }
+</script>
