@@ -27,7 +27,9 @@ export const countries: Country[] = [
     payer: 'The household employer sponsors the permit and the cost of hiring.',
     route: ['The employer prepares the application, including an e-signature, a fixed-term contract and a notarised undertaking', 'The worker applies at the Turkish mission in the country of residence', 'Processing for Nepal at the mission step takes about 6 to 10 working days', 'The worker travels after the work permit is approved'],
     facts: ['Household work permits are limited to care of children, elderly, disabled and sick people.', 'Nepalis received 7,662 labour permits for Türkiye in the last fiscal year.', 'For childcare, the employer must provide the identity numbers of the children to be cared for.'],
-    watch: ['Working without a permit is illegal and brings fines for the employer and risks for the worker.', 'Check current document requirements with a Turkish immigration lawyer.'],
+    watch: [
+      'In March 2026 Nepal\'s Department of Foreign Employment halted labour permits for 12 West Asian countries, including Israel and Türkiye. Some permits have since resumed, so confirm the current status for this country before any recruitment.',
+      'Working without a permit is illegal and brings fines for the employer and risks for the worker.', 'Check current document requirements with a Turkish immigration lawyer.'],
     sources: [
       { label: 'Hiring a foreign nanny in Türkiye (Mondaq)', url: 'https://www.mondaq.com/turkey/work-visas/1664386/hiring-a-foreign-nanny-or-household-worker-in-turkey' },
       { label: 'Work permit evaluation criteria (Ministry of Labour)', url: 'https://www.csgb.gov.tr/uigm/en/calisma-izni/calisma-izni-degerlendirme-kriterleri/' },
@@ -79,7 +81,9 @@ export const countries: Country[] = [
     payer: 'Costs are set by the G2G process. Israel has said private agencies in Israel are legally entitled to charge workers service fees, while Nepal wants recruitment to stay free or worker-friendly. This is still under discussion.',
     route: ['Israel\'s immigration authority sends a quota and demand letter to Nepal', 'Nepal\'s Department of Foreign Employment publishes a public notice within 40 days', 'Candidates apply and are selected through the government process', 'Visas and travel follow for selected workers'],
     facts: ['The G2G agreement was signed in 2020; Israel had earlier stopped hiring Nepalis through agencies because of irregularities in the hiring process.', 'In 2026 Israel sent a new quota for about 2,300 more caregivers for long-term care facilities.', 'Nepal\'s cabinet approved new protocols covering agriculture and caregiving in January 2026.'],
-    watch: ['Private agencies, including Aama Care, cannot place workers in Israel under this route.', 'Fee arrangements for home-based caregivers were on hold in late 2026 while the two governments negotiated.', 'Training can help candidates prepare for the selection requirements.'],
+    watch: [
+      'In March 2026 Nepal\'s Department of Foreign Employment halted labour permits for 12 West Asian countries, including Israel and Türkiye. Some permits have since resumed, so confirm the current status for this country before any recruitment.',
+      'Private agencies, including Aama Care, cannot place workers in Israel under this route.', 'Fee arrangements for home-based caregivers were on hold in late 2026 while the two governments negotiated.', 'Training can help candidates prepare for the selection requirements.'],
     sources: [
       { label: 'Fees keep Nepal-Israel deals on hold (Kathmandu Post)', url: 'https://kathmandupost.com/national/2026/09/19/fees-keep-nepal-israel-farm-care-worker-deals-on-hold' },
       { label: 'Israel to recruit 2,300 more caregivers (Kathmandu Post)', url: 'https://kathmandupost.com/national/2026/05/14/israel-to-recruit-2-300-more-nepali-caregivers-for-long-term-care-centres' },
@@ -193,6 +197,45 @@ export const countries: Country[] = [
       { label: 'Employed worker in Greece (EU Immigration Portal)', url: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-greece_en' },
       { label: 'Law 5275/2026: employer guide (Global Law Experts)', url: 'https://globallawexperts.com/hiring-foreign-workers-greece/' },
       { label: 'Greece opens jobs for foreigners, including elderly care (The National Herald)', url: 'https://www.thenationalherald.com/greece-hiring-89000-foreigners-in-agriculture-food-elderly-care/' },
+    ],
+  },
+
+  {
+    slug: 'italy', name: 'Italy', flag: 'IT', status: 'preparing', headline: 'Hire a Nepali family carer, babysitter or domestic helper for Italy',
+    summary: 'Italy has one of Europe\'s largest dedicated quotas for family carers (badanti), babysitters and domestic helpers. Italian families apply for the worker, and there is also an out-of-quota channel for carers of people over 80 and of people with disabilities.',
+    roles: ['Live-in or live-out carer for an elderly person', 'Carer for a person with disabilities', 'Babysitter or nanny', 'Domestic helper'],
+    payer: 'The Italian family is the employer and applies for the worker. Recruitment cost should sit with the employer or family, not the worker.',
+    route: [
+      'The Italian family applies for a work authorisation (nulla osta) at the Single Desk for Immigration, directly or through an employers\' association or an employment agency',
+      'For the quota channel, applications are submitted on the click day set for the year. For the out-of-quota channel, there is no click day, and the Labour Inspectorate checks the family\'s income and procedures first',
+      'After approval, the worker applies for the entry visa at the Italian mission and travels',
+      'After arrival, the worker signs the residence contract and applies for the residence permit',
+    ],
+    facts: [
+      'The 2026 to 2028 flows decree provides 13,600 places in 2026, 14,000 in 2027 and 14,200 in 2028 for family assistance and care workers. The 2026 click day was 18 February.',
+      'A separate out-of-quota channel allows up to 10,000 entries a year in 2026 to 2028 for carers of people over 80 and of people with disabilities, and it also covers babysitters for children up to six.',
+      'The work authorisation is not issued automatically. The Labour Inspectorate checks the employer\'s income and compliance first.',
+      'Under the out-of-quota channel, the worker may only do family care for the first 12 months, and changing employer in that period needs authorisation.',
+      'Article 23 of the Italian immigration framework lets workers who complete vocational, language and civic training programmes approved by Italy\'s Ministry of Labour enter and be recruited outside the annual quotas.',
+    ],
+    watch: [
+      'Only training programmes approved by Italy\'s Ministry of Labour count under Article 23. We do not claim this status until a programme is approved.',
+      'The sources we read do not state a formal language requirement, but families expect workable Italian. Confirm current rules with an Italian immigration lawyer.',
+      'Quotas, click days and the out-of-quota channel are set year by year and may be amended.',
+      'The sources we read do not say whether Italy has nationality-specific arrangements for Nepal. Confirm this with the Italian embassy.',
+      'Confirm with Nepal\'s Department of Foreign Employment what approvals apply to Nepali workers going to Italy. Nepal also restricts migration for domestic work.',
+    ],
+    model: [
+      'Candidates pay no recruitment or placement fee.',
+      'Italian language courses are a separate paid education service from Aama Care Academy, priced openly before anyone enrols and never a condition of meeting an employer.',
+      'Candidates may use any recognised language provider.',
+      'We never hold passports or documents.',
+      'This route is in preparation. We do not place candidates in Italy until the legal checks above are completed.',
+    ],
+    sources: [
+      { label: 'Flows decree 2026 to 2028, care and domestic quotas (OECD International Migration Outlook 2026)', url: 'https://www.oecd.org/en/publications/international-migration-outlook-2026_a9eab36b-en/full-report/italy_2382ab15' },
+      { label: 'Extra-EU carers, babysitters and domestic helpers: channels (Il Sole 24 Ore)', url: 'https://en.ilsole24ore.com/art/carers-babysitters-and-domestic-helpers-outside-the-eu-plus-recruitment-channels-AHlotRkC' },
+      { label: 'Family-care quotas allocated, click day 18 February (Italian Ministry of Labour)', url: 'https://lavoro.gov.it/notizie/pagine/flussi-2026-attribuite-le-quote-per-gli-ingressi-dei-lavoratori-nel-settore-dell-assistenza-familiare-click-day-il-18-febbraio' },
     ],
   },
 ];
