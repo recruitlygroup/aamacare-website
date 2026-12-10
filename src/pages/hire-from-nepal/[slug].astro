@@ -18,6 +18,8 @@ const { c } = Astro.props;
       <ol class="step-list">{c.route.map((r) => <li>{r}</li>)}</ol>
       <h2>Key facts</h2><ul>{c.facts.map((f) => <li>{f}</li>)}</ul>
       <h2>Check before you start</h2><ul>{c.watch.map((w) => <li>{w}</li>)}</ul>
+      <h2>Short on time?</h2>
+      <div class="note">There is a faster route for employers with a deadline. Through our partner Recruitly Group, a licensed recruitment company in Bulgaria, Academy graduates apply individually, without the group demand set. Candidates pay no recruitment or placement fee. Whether it fits {c.name} depends on that country's rules, so <a href="/contact/employer/">ask us</a> and read <a href="/hire-from-nepal/employer-approvals/">both routes explained</a>.</div>
       <h2>Sources</h2><ul>{c.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
       <p class="note">Last checked {site.verified}. This page is general information, not legal advice.</p>
     </div>
