@@ -5,7 +5,7 @@ date: 2026-12-09
 category: "Our approach"
 ---
 
-In many parts of the world, domestic workers pay large fees to agencies for a job. Those fees often lead to debt, and debt makes it hard to leave a bad situation. This is why we built Aama Care on a different rule: **the family or employer pays, and the worker pays nothing.**
+In many parts of the world, domestic workers pay large fees to agencies for a job. Those fees often lead to debt, and debt makes it hard to leave a bad situation. This is why we built Aama Care on a different rule: **the family or employer pays for recruitment, and the worker pays no recruitment or placement fee.**
 
 ## What the evidence shows
 
@@ -17,7 +17,7 @@ Nepal's government has adopted a clear policy of zero-cost or "employer pays" re
 
 ## What this means for families
 
-You pay for a service that includes recruitment, training, verification and replacement. In return, your carer starts without debt, which makes it much easier for them to do a good job and stay.
+You pay for a service that includes recruitment, training, verification and replacement. In return, your carer starts without recruitment debt, which makes it much easier for them to do a good job and stay.
 
 ## What this means for carers
 

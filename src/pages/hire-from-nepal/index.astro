@@ -9,7 +9,7 @@ import { site } from '../../data/site';
   <PageHero title="Hire caregivers from Nepal" eyebrow="For employers abroad" lead="Trained candidates, a zero-fee model for workers, and clear guidance on how each country's route works." crumbs={[['Hire from Nepal', '']]} />
   <section class="section"><div class="wrap">
     <div class="grid g3">
-      {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><span class="chip">{c.flag}</span>{c.status === 'government-only' && <span class="chip" style="margin-left:.4rem;background:#e7ecff;color:#1f2a5c">Government route only</span>}{c.status === 'paused' && <span class="chip" style="margin-left:.4rem;background:#fbe3dc;color:#8a2f1a">Paused</span>}<h3 style="margin-top:.6rem">{c.name}</h3><p>{c.summary}</p></a>)}
+      {countries.map((c) => <a class="card" href={`/hire-from-nepal/${c.slug}/`}><span class="chip">{c.flag}</span>{c.status === 'preparing' && <span class="chip" style="margin-left:.4rem">Route in preparation</span>}{c.status === 'government-only' && <span class="chip" style="margin-left:.4rem;background:#e7ecff;color:#1f2a5c">Government route only</span>}{c.status === 'paused' && <span class="chip" style="margin-left:.4rem;background:#fbe3dc;color:#8a2f1a">Paused</span>}<h3 style="margin-top:.6rem">{c.name}</h3><p>{c.summary}</p></a>)}
     </div>
     <h2 style="margin-top:3rem">How hiring works</h2>
     <ol class="step-list" style="max-width:760px">

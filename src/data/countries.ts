@@ -1,5 +1,6 @@
 export interface Country {
-  status?: 'open' | 'government-only' | 'paused';
+  status?: 'open' | 'government-only' | 'paused' | 'preparing';
+  model?: string[];
   slug: string; name: string; flag: string; headline: string; summary: string;
   roles: string[]; payer: string; route: string[]; facts: string[]; watch: string[];
   sources: { label: string; url: string }[];
@@ -37,7 +38,7 @@ export const countries: Country[] = [
     slug: 'malta', name: 'Malta', flag: 'MT', headline: 'Hire a Nepali live-in carer in Malta',
     summary: 'Malta issues a Single Permit combining residence and work. Live-in carers have their own application checklist.',
     roles: ['Live-in carer', 'Care worker'],
-    payer: 'The employer applies for the permit; our approach is a zero-fee model for workers.',
+    payer: 'The employer applies for the permit; our approach is no recruitment fee for workers.',
     route: ['The employer applies through the Single Permit process', 'Live-in carer applications follow their own checklist, including health insurance for the first year', 'Workers complete a pre-departure course before travel'],
     facts: ['Malta now requires a pre-departure course for third-country nationals seeking to work in Malta.', 'The live-in carer checklist requires health insurance covering the first year of the residence permit.'],
     watch: ['Permit rules are updated regularly; confirm with Identità Malta.'],
@@ -50,7 +51,7 @@ export const countries: Country[] = [
     slug: 'cyprus', name: 'Cyprus', flag: 'CY', headline: 'Hiring Nepali care and domestic workers for Cyprus',
     summary: 'Cyprus has become one of the largest European destinations for Nepali workers, with many women working in domestic and care roles.',
     roles: ['Domestic and care worker'],
-    payer: 'Practice varies; many workers currently pay for their own placement. We recommend an employer-paid, zero-fee model.',
+    payer: 'Practice varies; many workers currently pay for their own placement. We recommend an employer-paid model with no recruitment fee for workers.',
     route: ['The employer or agency applies for the labour permit', 'The worker completes training and document checks in Nepal', 'The worker travels once permits are approved'],
     facts: ['7,314 Nepalis received new labour permits for Cyprus in 11 months of the last fiscal year, including 4,742 women.', 'Most women going to Cyprus work in domestic roles.'],
     watch: ['Nepal restricts migration for domestic work; confirm what is allowed with the Department of Foreign Employment before any recruitment.'],
@@ -96,6 +97,102 @@ export const countries: Country[] = [
     sources: [
       { label: 'Home Care Worker Immigration pilots, employers (IRCC)', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/home-care-worker-immigration-pilots/employers.html' },
       { label: 'Canada pauses home care worker PR pilots (Business Standard)', url: 'https://www.business-standard.com/immigration/canada-pauses-home-care-worker-pr-pilots-no-new-applications-in-2026-125122200185_1.html' },
+    ],
+  },
+
+  {
+    slug: 'germany', name: 'Germany', flag: 'DE', status: 'preparing', headline: 'Hire Nepali nursing trainees and care assistants for Germany',
+    summary: 'Germany is open to non-EU applicants for paid vocational nursing training (Pflegeausbildung) and for care-assistant work. German language is the main hurdle, and a German private-recruitment rule may apply to Nepal, so the route needs careful checking before any placement.',
+    roles: ['Nursing trainee in a three-year paid vocational programme (Pflegefachfrau / Pflegefachmann)', 'Care assistant (Pflegehilfe) in nursing homes and care services'],
+    payer: 'The German care employer signs the training or employment contract and pays the trainee or worker. The recruitment cost should sit with the employer, not the candidate.',
+    route: [
+      'A German employer or training provider offers a signed training contract',
+      'The candidate reaches the required German level. For the training visa this is normally B1, and some federal states or schools require B2',
+      'The candidate applies for a vocational training visa (Section 16a of the Residence Act) at the German embassy in Kathmandu, with the contract, training plan and documents',
+      'For nursing training, the candidate provides an intermediate school-leaving certificate, a certificate of good conduct and a medical certificate (which can follow after arrival)',
+      'For care-assistant work, the Federal Employment Agency must approve the job, and the worker needs a recognised assistant qualification or German assistant training',
+    ],
+    facts: [
+      'Nursing trainees from outside the EU need a visa or residence permit for vocational training under Section 16a.',
+      'The language requirement is German at B1 or B2 depending on the federal state where training takes place.',
+      'The German embassy visa fee is the equivalent of 75 euros in rupees, and the language certificate must be presented with the visa application.',
+      'Germany runs government-backed ethical recruitment programmes for nurses from several countries. The official programme pages we read do not name Nepal, so Nepali candidates currently rely on employer-led and training routes. Germany and Nepal signed a skilled-worker cooperation statement in 2023, so the situation may change.',
+    ],
+    watch: [
+      'Check the WHO health-workforce list first. German law bars private agencies from recruiting people from listed countries for healthcare and nursing jobs, including nursing-training placements. Only the Federal Employment Agency may do so. The list was last updated in 2023 and a revision is due in 2026. The German source we read does not say whether Nepal is on it, so confirm with the Federal Employment Agency before recruiting.',
+      'Confirm with Nepal\'s Department of Foreign Employment what approvals apply to Nepali workers going to Germany.',
+      'Language courses and exams are separate costs for candidates. They should be openly priced, and candidates should be free to use any recognised provider.',
+      'Do not promise visas, jobs or qualification recognition. Decisions belong to German authorities.',
+    ],
+    model: [
+      'Candidates pay no recruitment or placement fee.',
+      'German language courses are a separate paid education service from Aama Care Academy, priced openly before anyone enrols. They are not a condition of being introduced to an employer.',
+      'Candidates may use any recognised language provider, and exams are taken with independent examiners.',
+      'We never hold passports or documents, and we never take a share of a candidate\'s training pay.',
+      'This route is in preparation. We do not place candidates in Germany until the legal checks above are completed.',
+    ],
+    sources: [
+      { label: 'Nursing and care professionals: rules (Make it in Germany)', url: 'https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/admission-labour-market/nursing-and-care-professionals' },
+      { label: 'Vocational training visa, German Embassy Kathmandu', url: 'https://kathmandu.diplo.de/np-en/service/01-VisaEinreise/-/2305548' },
+      { label: 'Recruitment of skilled workers from Nepal (German Labour Ministry)', url: 'https://www.bmas.de/EN/Services/Press/recent-publications/2023/recruitment-of-skilled-workers-from-nepal.html' },
+    ],
+  },
+  {
+    slug: 'ireland', name: 'Ireland', flag: 'IE', headline: 'Hire Nepali healthcare assistants and nurses for Ireland',
+    summary: 'Ireland issues employment permits to non-EEA workers. Healthcare assistants and home support workers can use the General Employment Permit at a lower salary threshold. Nurses must also be registered with the Nursing and Midwifery Board of Ireland (NMBI) before they can practise.',
+    roles: ['Healthcare assistant (HCA)', 'Home support worker', 'Registered nurse (after NMBI registration)'],
+    payer: 'The Irish employer applies for or sponsors the permit and pays the worker. Our approach is no recruitment fee for workers.',
+    route: [
+      'The employer advertises the job and runs a Labour Market Needs Test, unless an exemption applies',
+      'The employment permit application is made to the Department of Enterprise, Trade and Employment. Applications must be received at least 12 weeks before the proposed start date',
+      'Once the permit is granted, the worker applies for the entry visa, if required, and travels',
+      'Nurses: apply to NMBI for recognition of qualifications, then complete any required adaptation and assessment programme or aptitude test, and show English language competence',
+    ],
+    facts: [
+      'For healthcare assistants and home support workers, the General Employment Permit minimum is 32,691 euros a year, with a minimum hourly rate of 16.12 euros. The standard threshold is 36,605 euros.',
+      'The 50:50 rule applies: at the time of application, at least half of the employer\'s staff must be EEA nationals, with limited exceptions.',
+      'Occupations on the Ineligible List cannot receive a permit regardless of salary.',
+      'All nurses and midwives practising in Ireland must be on the NMBI Register.',
+      'NMBI published new guidance in June 2024 for internationally educated nurses completing an adaptation and assessment programme.',
+    ],
+    watch: [
+      'Salary thresholds change, usually each year. Confirm the current figure on the Department\'s website.',
+      'Employers commonly ask healthcare assistants to hold, or to complete within a set time, a QQI Level 5 healthcare support qualification. Confirm this with each employer.',
+      'Nurse registration is a long process. Do not promise timelines or outcomes to candidates.',
+      'Confirm with Nepal\'s Department of Foreign Employment what approvals apply to Nepali workers going to Ireland.',
+    ],
+    sources: [
+      { label: 'General Employment Permit (Department of Enterprise, Trade and Employment)', url: 'https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/' },
+      { label: 'Nurses qualified outside the EU (NMBI)', url: 'https://www.nmbi.ie/Registration/Qualified-outside-the-EU/Application-Process/Outcomes-of-Assessment/Compensation-Measures/Adaptation-Guidance-Documents-(Nurses)' },
+      { label: 'NMBI guidance for internationally educated nurses, June 2024', url: 'https://www.nmbi.ie/News/News/New-Guidance-for-Internationally-Educated-Nurses-P' },
+    ],
+  },
+  {
+    slug: 'greece', name: 'Greece', flag: 'GR', headline: 'Hire Nepali caregivers and domestic helpers for Greece',
+    summary: 'Greece recruits non-EU workers through an employer-led invitation procedure within set quotas. Caregivers for the elderly and people with disabilities, and domestic helpers, have appeared in Greek quota plans, but quotas and rules change often.',
+    roles: ['Caregiver for elderly or disabled people', 'Domestic helper'],
+    payer: 'The Greek employer files the application and signs the contract. Our approach is no recruitment fee for workers.',
+    route: [
+      'The employer applies to the Decentralised Administration where it lives, with a work contract of at least one year and a tax certificate showing it can pay the salary',
+      'Approval is given for a named worker, if the specialty is on the quota list and the quota is not yet used',
+      'The approval goes to the Greek consulate, which tells the worker to sign the contract and receive the national visa',
+      'After arrival, the worker applies for the residence permit before the visa expires',
+    ],
+    facts: [
+      'A national visa for employment and a residence permit for employment are both required.',
+      'A joint ministerial decision sets the maximum number of salaried jobs by region and specialty.',
+      'The initial residence permit application fee is 300 euros. The permit is valid for two years, then renewed for three.',
+      'Law 5275/2026 took effect in February 2026 and merged the work and residence permit steps into a single application for most categories.',
+    ],
+    watch: [
+      'Confirm that caregiver or domestic-helper specialties are open in the current quota decision before recruiting.',
+      'Rules changed in 2026. Check the latest with a Greek immigration lawyer or the Greek mission.',
+      'Nepal restricts migration for domestic work. Confirm with the Department of Foreign Employment what is allowed before any recruitment.',
+    ],
+    sources: [
+      { label: 'Employed worker in Greece (EU Immigration Portal)', url: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-greece_en' },
+      { label: 'Law 5275/2026: employer guide (Global Law Experts)', url: 'https://globallawexperts.com/hiring-foreign-workers-greece/' },
+      { label: 'Greece opens jobs for foreigners, including elderly care (The National Herald)', url: 'https://www.thenationalherald.com/greece-hiring-89000-foreigners-in-agriculture-food-elderly-care/' },
     ],
   },
 ];
