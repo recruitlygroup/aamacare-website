@@ -351,7 +351,8 @@ where c.user_id = auth.uid();
 grant select on public.my_applications to authenticated;
 
 -- Employers see shortlisted candidates only, and never phone, email or CV.
-create or replace view public.employer_applications as
+drop view if exists public.employer_applications;
+create view public.employer_applications as
 select a.id as application_id, a.vacancy_id, a.stage, a.employer_decision, a.employer_note,
        c.full_name, c.current_city, c.experience_years, c.skills, c.languages, c.has_certificate
 from public.applications a
