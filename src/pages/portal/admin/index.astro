@@ -8,7 +8,7 @@ import PageHero from '../../../components/PageHero.astro';
     <p id="loading">Loading…</p>
     <div id="main" hidden>
       <p style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><span id="who"></span><button class="btn ghost" id="out" type="button">Sign out</button></p>
-      <p><button class="btn dark" data-tab="vac">Vacancies to review</button> <button class="btn ghost" data-tab="org">Employers to verify</button> <button class="btn ghost" data-tab="all">All vacancies</button></p>
+      <p><button class="btn dark" data-tab="vac">Vacancies to review</button> <button class="btn ghost" data-tab="org">Employers to verify</button> <button class="btn ghost" data-tab="all">All vacancies</button> <button class="btn ghost" data-tab="apps">Applications</button></p>
       <div id="list" class="grid g2"></div>
     </div>
   </div></section>
@@ -34,6 +34,7 @@ import PageHero from '../../../components/PageHero.astro';
   async function render() {
     const box = $('list'); box.innerHTML = 'Loading…';
     if (tab === 'org') return renderOrgs(box);
+    if (tab === 'apps') return renderApps(box);
     let q = sb.from('vacancies').select('*, organizations(name,status,country,website,registration_no)').order('updated_at', { ascending: false });
     if (tab === 'vac') q = q.eq('status', 'pending_review');
     const { data, error } = await q;
@@ -85,6 +86,42 @@ import PageHero from '../../../components/PageHero.astro';
     box.querySelectorAll<HTMLButtonElement>('[data-verify]').forEach((b) => b.addEventListener('click', () => act('organizations', b.dataset.verify!, { status: 'verified', admin_note: null })));
     box.querySelectorAll<HTMLButtonElement>('[data-ochanges]').forEach((b) => b.addEventListener('click', () => note('organizations', b.dataset.ochanges!, 'changes_requested')));
     box.querySelectorAll<HTMLButtonElement>('[data-oreject]').forEach((b) => b.addEventListener('click', () => note('organizations', b.dataset.oreject!, 'rejected')));
+  }
+
+  const STAGES = ['applied', 'screened', 'shortlisted', 'interview', 'offer', 'placed', 'rejected', 'withdrawn'];
+  const STAGE_HELP: Record<string, string> = { shortlisted: 'Employer can see the profile (no contact details)' };
+  let appFilter = '';
+  async function renderApps(box: HTMLElement) {
+    const { data, error } = await sb.from('applications').select('*, candidates(*), vacancies(title, organizations(name))').order('created_at', { ascending: false });
+    if (error) { box.textContent = error.message; return; }
+    const all: any[] = data || [];
+    const titles = [...new Set(all.map((a) => a.vacancies?.title).filter(Boolean))];
+    const rows = all.filter((a) => !appFilter || a.vacancies?.title === appFilter);
+    const card = (a: any) => { const c = a.candidates || {}; return `
+      <div class="card"><span class="chip">${esc(a.stage)}</span>
+      <h3 style="margin-top:.6rem">${esc(c.full_name)}</h3>
+      <p>${esc(a.vacancies?.title)} · ${esc(a.vacancies?.organizations?.name)}</p>
+      <p>${esc(c.phone)} · ${esc(c.email || '')}<br>${esc(c.current_city || '')} · ${esc(c.experience_years ?? '?')} yr · Certificate: ${c.has_certificate ? 'yes' : 'no'}<br>Skills: ${esc(c.skills || '')}<br>Languages: ${esc(c.languages || '')}</p>
+      ${a.message ? `<p><strong>Message:</strong> ${nl(a.message)}</p>` : ''}
+      ${a.employer_decision ? `<p><strong>Employer:</strong> ${esc(a.employer_decision)} ${esc(a.employer_note || '')}</p>` : ''}
+      <p>${c.cv_path ? `<button class="btn ghost" data-cv="${esc(c.cv_path)}">Open CV</button>` : 'No CV'}</p>
+      <p><select data-stage="${esc(a.id)}">${STAGES.map((s) => `<option ${s === a.stage ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <input data-note="${esc(a.id)}" placeholder="Internal note (private)" value="${esc(a.internal_note || '')}" />
+      <button class="btn primary" data-save="${esc(a.id)}">Save</button></p></div>`; };
+    box.innerHTML = `<div style="grid-column:1/-1"><label>Vacancy: <select id="appfilter"><option value="">All</option>${titles.map((t) => `<option ${t === appFilter ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label> <small>Moving a candidate to <strong>shortlisted</strong> or later shares their profile, without contact details, with the employer.</small></div>` +
+      (rows.length ? STAGES.map((st) => { const g = rows.filter((a) => a.stage === st); return g.length ? `<div style="grid-column:1/-1"><h3>${esc(st)} (${g.length})</h3></div>${g.map(card).join('')}` : ''; }).join('') : '<p>No applications yet.</p>');
+    (box.querySelector('#appfilter') as HTMLSelectElement | null)?.addEventListener('change', (e) => { appFilter = (e.target as HTMLSelectElement).value; renderApps(box); });
+    box.querySelectorAll<HTMLButtonElement>('[data-cv]').forEach((b) => b.addEventListener('click', async () => {
+      const { data: s } = await sb.storage.from('candidate-cvs').createSignedUrl(b.dataset.cv!, 300);
+      if (s?.signedUrl) window.open(s.signedUrl, '_blank', 'noopener');
+    }));
+    box.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((b) => b.addEventListener('click', async () => {
+      const id = b.dataset.save!;
+      const stage = (box.querySelector(`[data-stage="${id}"]`) as HTMLSelectElement).value;
+      const internal_note = (box.querySelector(`[data-note="${id}"]`) as HTMLInputElement).value.trim() || null;
+      const { error } = await sb.from('applications').update({ stage, internal_note }).eq('id', id);
+      if (error) alert(error.message); else renderApps(box);
+    }));
   }
 
   async function note(table: string, id: string, status: string) {

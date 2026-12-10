@@ -95,9 +95,28 @@ import { countries } from '../../../data/countries';
       <p>${esc([v.city, v.country].filter(Boolean).join(', '))}${v.openings ? ` · ${esc(v.openings)} opening(s)` : ''}</p>
       ${v.admin_note ? `<p><strong>Note from our team:</strong> ${esc(v.admin_note)}</p>` : ''}
       <p>${['draft', 'changes_requested'].includes(v.status) ? `<a class="btn ghost" href="/portal/employer/vacancy/?id=${esc(v.id)}">Edit</a>` : ''}
+      ${['approved', 'closed'].includes(v.status) ? `<button class="btn ghost" data-cands="${esc(v.id)}">Candidates</button> <span data-candbox="${esc(v.id)}"></span>` : ''}
       ${v.status === 'approved' ? `<button class="btn ghost" data-close="${esc(v.id)}">Close vacancy</button>` : ''}
       ${v.status === 'draft' ? `<button class="btn ghost" data-del="${esc(v.id)}">Delete</button>` : ''}</p></div>`).join('') : '<p>No vacancies yet.</p>';
+    box.querySelectorAll<HTMLButtonElement>('[data-cands]').forEach((b) => b.addEventListener('click', () => loadCands(b.dataset.cands!)));
     box.querySelectorAll<HTMLButtonElement>('[data-close]').forEach((b) => b.addEventListener('click', async () => { await sb.from('vacancies').update({ status: 'closed' }).eq('id', b.dataset.close!); loadVacancies(); }));
     box.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((b) => b.addEventListener('click', async () => { if (confirm('Delete this draft?')) { await sb.from('vacancies').delete().eq('id', b.dataset.del!); loadVacancies(); } }));
+  }
+
+  async function loadCands(vid: string) {
+    const holder = document.querySelector(`[data-candbox="${vid}"]`) as HTMLElement;
+    const { data, error } = await sb.from('employer_applications').select('*').eq('vacancy_id', vid);
+    if (error) { holder.textContent = error.message; return; }
+    holder.innerHTML = (data || []).length ? `<div style="margin-top:.8rem">${(data || []).map((a: any) => `<div class="note" style="margin-bottom:.6rem">
+      <strong>${esc(a.full_name)}</strong> · ${esc(a.current_city || '')} · ${esc(a.experience_years ?? '?')} yr · Certificate: ${a.has_certificate ? 'yes' : 'no'}<br>
+      Skills: ${esc(a.skills || '')}<br>Languages: ${esc(a.languages || '')}<br>Stage: ${esc(a.stage)}${a.employer_decision ? ` · Your answer: ${esc(a.employer_decision)}` : ''}
+      <div style="margin-top:.5rem"><input data-dn="${esc(a.application_id)}" placeholder="Note for our team (optional)" value="${esc(a.employer_note || '')}" />
+      <button class="btn ghost" data-dec="interested" data-app="${esc(a.application_id)}">Interested</button>
+      <button class="btn ghost" data-dec="not_suitable" data-app="${esc(a.application_id)}">Not suitable</button></div></div>`).join('')}<small>Contact details are shared by our team when you move to interview.</small></div>` : '<p style="margin-top:.6rem">No shortlisted candidates yet. Our team shortlists candidates after screening.</p>';
+    holder.querySelectorAll<HTMLButtonElement>('[data-dec]').forEach((b) => b.addEventListener('click', async () => {
+      const id = b.dataset.app!; const n = (holder.querySelector(`[data-dn="${id}"]`) as HTMLInputElement).value;
+      const { error } = await sb.rpc('employer_decide', { p_id: id, p_decision: b.dataset.dec, p_note: n });
+      if (error) alert(error.message); else loadCands(vid);
+    }));
   }
 </script>

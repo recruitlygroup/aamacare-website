@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<Base title="Apply for a vacancy" description="Create your candidate profile and apply. You never pay Aama Care a recruitment or placement fee." noindex={true}>
+  <PageHero title="Apply for a vacancy" eyebrow="For candidates" lead="Create your profile once, then apply. You never pay a recruitment or placement fee to Aama Care." crumbs={[['Vacancies', '/vacancies/'], ['Apply', '']]} />
+  <section class="section"><div class="narrow">
+    <div id="vac" class="note" hidden></div>
+    <form class="request" id="login" hidden style="margin-top:1rem">
+      <p>Enter your email. We send a one-time link, so you do not need a password.</p>
+      <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+      <button class="btn primary" type="submit">Email me a sign-in link</button>
+      <div class="note" id="lmsg" role="status" hidden></div>
+    </form>
+    <form class="request" id="pf" hidden style="margin-top:1rem">
+      <label>Full name<input name="full_name" required autocomplete="name" /></label>
+      <label>Phone or WhatsApp<input name="phone" required inputmode="tel" /></label>
+      <label>Email<input name="email" type="email" /></label>
+      <label>Current city<input name="current_city" /></label>
+      <label>Years of care or childcare experience<input name="experience_years" type="number" min="0" /></label>
+      <label>Skills<textarea name="skills" rows="3" placeholder="e.g. elderly care, dementia care, infant care, cooking"></textarea></label>
+      <label>Languages and level<input name="languages" placeholder="e.g. Nepali (native), English (basic), Bulgarian (none)" /></label>
+      <label class="consent" style="display:flex;gap:.6rem;font-weight:500"><input type="checkbox" name="has_certificate" style="width:auto;margin-top:.3rem" /><span>I hold a caregiver or nursing certificate</span></label>
+      <label>Your CV (PDF or image, optional)<input name="cv" type="file" accept=".pdf,.png,.jpg,.jpeg" /></label>
+      <label id="msgl">Message to the team (optional)<textarea name="message" rows="3"></textarea></label>
+      <label class="consent" style="display:flex;gap:.6rem;align-items:flex-start;font-weight:500"><input type="checkbox" name="share_consent" required style="width:auto;margin-top:.3rem" /><span>I agree that Aama Care may share my profile, without my phone, email or CV, with employers who are hiring. See the <a href="/privacy/">privacy policy</a>.</span></label>
+      <div class="note">You never pay anyone to apply. Aama Care does not charge candidates a recruitment or placement fee. If anyone asks you for money for this job, tell us.</div>
+      <button class="btn primary" type="submit" id="go">Save and apply</button>
+      <div class="note" id="msg" role="status" hidden></div>
+    </form>
+  </div></section>
+</Base>
+<script>
+  import { sb, requireUser, esc } from '../../lib/portal';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const params = new URLSearchParams(location.search);
+  const vid = params.get('vacancy') || '';
+  const pf = $('pf') as HTMLFormElement; const login = $('login') as HTMLFormElement;
+  let uid = ''; let cand: any = null;
+  (async () => {
+    if (vid) {
+      const { data: v } = await sb.from('public_vacancies').select('title,org_name,city,country').eq('id', vid).maybeSingle();
+      if (!v) { $('vac').hidden = false; $('vac').innerHTML = 'This vacancy is no longer open. <a href="/vacancies/">See open vacancies</a>.'; return; }
+      $('vac').hidden = false; $('vac').innerHTML = `You are applying for <strong>${esc(v.title)}</strong> at ${esc(v.org_name)} (${esc([v.city, v.country].filter(Boolean).join(', '))}).`;
+    } else { ($('msgl') as HTMLElement).hidden = true; $('go').textContent = 'Save my profile'; }
+    const u = await requireUser();
+    if (!u) { login.hidden = false; return; }
+    uid = u.id; pf.hidden = false;
+    const { data } = await sb.from('candidates').select('*').eq('user_id', uid).maybeSingle();
+    cand = data;
+    const set = (k: string, v: any) => { const el = pf.elements.namedItem(k) as HTMLInputElement | null; if (el && v != null) el.value = v; };
+    if (cand) { ['full_name', 'phone', 'email', 'current_city', 'experience_years', 'skills', 'languages'].forEach((k) => set(k, cand[k])); (pf.elements.namedItem('has_certificate') as HTMLInputElement).checked = !!cand.has_certificate; (pf.elements.namedItem('share_consent') as HTMLInputElement).checked = !!cand.share_consent; }
+    else set('email', u.email);
+  })();
+
+  login.addEventListener('submit', async (e) => {
+    e.preventDefault(); const m = $('lmsg'); m.hidden = false; m.textContent = 'Sending…';
+    const email = String(new FormData(login).get('email') || '').trim();
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/apply/${location.search}` } });
+    m.textContent = error ? `Could not send the link: ${error.message}` : 'Check your email for the sign-in link.';
+  });
+
+  pf.addEventListener('submit', async (e) => {
+    e.preventDefault(); const m = $('msg'); m.hidden = false; m.textContent = 'Saving…';
+    const f = new FormData(pf);
+    const row: any = {
+      full_name: String(f.get('full_name') || '').trim(), phone: String(f.get('phone') || '').trim(),
+      email: String(f.get('email') || '').trim() || null, current_city: String(f.get('current_city') || '').trim() || null,
+      experience_years: String(f.get('experience_years') || '') === '' ? null : Number(f.get('experience_years')),
+      skills: String(f.get('skills') || '').trim() || null, languages: String(f.get('languages') || '').trim() || null,
+      has_certificate: (pf.elements.namedItem('has_certificate') as HTMLInputElement).checked,
+      share_consent: (pf.elements.namedItem('share_consent') as HTMLInputElement).checked,
+    };
+    const file = (pf.elements.namedItem('cv') as HTMLInputElement).files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) { m.textContent = 'Your CV is larger than 5 MB. Please send a smaller file.'; return; }
+      const path = `${uid}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, '_')}`;
+      const up = await sb.storage.from('candidate-cvs').upload(path, file);
+      if (up.error) { m.textContent = `Could not upload your CV: ${up.error.message}`; return; }
+      row.cv_path = path;
+    }
+    const res = cand ? await sb.from('candidates').update(row).eq('id', cand.id).select('*').single()
+      : await sb.from('candidates').insert({ ...row, user_id: uid }).select('*').single();
+    if (res.error) { m.textContent = `Could not save: ${res.error.message}`; return; }
+    cand = res.data;
+    if (!vid) { m.textContent = 'Profile saved. You can now apply from any vacancy.'; return; }
+    const ap = await sb.from('applications').insert({ vacancy_id: vid, candidate_id: cand.id, message: String(f.get('message') || '').trim() || null });
+    if (ap.error) { m.textContent = ap.error.code === '23505' ? 'You have already applied for this vacancy.' : ap.error.message; return; }
+    location.href = '/my-applications/';
+  });
+</script>

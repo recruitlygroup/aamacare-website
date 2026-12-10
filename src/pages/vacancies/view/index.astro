@@ -35,6 +35,6 @@ import { site } from '../../../data/site';
       <p>${v.min_experience_years != null ? `Experience: at least ${esc(v.min_experience_years)} year(s). ` : ''}${v.education ? `Education: ${esc(v.education)}.` : ''}</p>
       ${(v.languages || []).length ? `<ul class="checklist">${v.languages.map((l: any) => `<li>${esc(l.name)}: ${esc(l.level)} (${esc(l.need)})</li>`).join('')}</ul>` : ''}
       <div class="note">Candidates pay no recruitment or placement fee to Aama Care. Never pay anyone for this job. Nothing here guarantees a visa or a job.</div>
-      <p style="margin-top:1.4rem">${wa ? `<a class="btn primary" href="https://wa.me/${esc(wa)}?text=${msg}">I am interested (WhatsApp)</a> ` : ''}<a class="btn ghost" href="/academy/enquire/">Send an enquiry</a></p>`;
+      <p style="margin-top:1.4rem"><a class="btn primary" href="/apply/?vacancy=${esc(v.id)}">Apply now</a> ${wa ? `<a class="btn ghost" href="https://wa.me/${esc(wa)}?text=${msg}">Ask on WhatsApp</a> ` : ''}</p>`;
   })();
 </script>

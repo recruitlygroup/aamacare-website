@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<Base title="My applications" description="Track your applications." noindex={true}>
+  <PageHero title="My applications" eyebrow="For candidates" lead="See where each application stands. You never pay a recruitment or placement fee to Aama Care." crumbs={[['My applications', '']]} />
+  <section class="section"><div class="narrow">
+    <p id="loading">Loading…</p>
+    <div id="main" hidden>
+      <p style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><span id="who"></span><button class="btn ghost" id="out" type="button">Sign out</button></p>
+      <div id="list" class="grid"></div>
+      <p style="margin-top:1.4rem"><a href="/vacancies/">See open vacancies</a> · <a href="/apply/">Edit my profile</a></p>
+    </div>
+  </div></section>
+</Base>
+<script>
+  import { sb, requireUser, signOutButton, esc } from '../../lib/portal';
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const labels: Record<string, string> = { applied: 'Application received', screened: 'Being reviewed by our team', shortlisted: 'Shortlisted: your profile was shared with the employer', interview: 'Interview stage', offer: 'Offer stage', placed: 'Placed', rejected: 'Not selected this time', withdrawn: 'Withdrawn' };
+  (async () => {
+    const u = await requireUser();
+    if (!u) { location.href = '/apply/'; return; }
+    $('who').textContent = `Signed in as ${u.email}`; signOutButton($('out'));
+    $('loading').hidden = true; $('main').hidden = false; load();
+  })();
+  async function load() {
+    const { data, error } = await sb.from('my_applications').select('*').order('created_at', { ascending: false });
+    const box = $('list');
+    if (error) { box.textContent = error.message; return; }
+    box.innerHTML = (data || []).length ? (data || []).map((a: any) => `<div class="card"><span class="chip">${esc(labels[a.stage] || a.stage)}</span>
+      <h3 style="margin-top:.6rem">${esc(a.title)}</h3><p>${esc(a.org_name)} · ${esc(a.country || '')}</p>
+      ${['applied', 'screened', 'shortlisted', 'interview'].includes(a.stage) ? `<p><button class="btn ghost" data-w="${esc(a.id)}">Withdraw</button></p>` : ''}</div>`).join('') : '<p>You have not applied yet.</p>';
+    box.querySelectorAll<HTMLButtonElement>('[data-w]').forEach((b) => b.addEventListener('click', async () => {
+      if (!confirm('Withdraw this application?')) return;
+      await sb.rpc('withdraw_application', { p_id: b.dataset.w }); load();
+    }));
+  }
+</script>
