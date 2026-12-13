@@ -105,8 +105,8 @@ export const countries: Country[] = [
   },
 
   {
-    slug: 'germany', name: 'Germany', flag: 'DE', status: 'preparing', headline: 'Hire Nepali nursing trainees and care assistants for Germany',
-    summary: 'Germany is open to non-EU applicants for paid vocational nursing training (Pflegeausbildung) and for care-assistant work. German language is the main hurdle, and a German private-recruitment rule may apply to Nepal, so the route needs careful checking before any placement.',
+    slug: 'germany', name: 'Germany', flag: 'DE', status: 'preparing', hideFastRoute: true, headline: 'Germany: hiring care staff lawfully, through partners who are entitled to recruit',
+    summary: 'Germany is open to non-EU applicants for paid vocational nursing training (Pflegeausbildung) and for care-assistant work. German language is the main hurdle, and a German rule reserves recruitment of health and care workers from WHO-listed countries, which appears to include Nepal, to the Federal Employment Agency. Aama Care does not recruit directly for Germany. We work through partners who are legally entitled to run the process.',
     roles: ['Nursing trainee in a three-year paid vocational programme (Pflegefachfrau / Pflegefachmann)', 'Care assistant (Pflegehilfe) in nursing homes and care services'],
     payer: 'The German care employer signs the training or employment contract and pays the trainee or worker. The recruitment cost should sit with the employer, not the candidate.',
     route: [
@@ -123,7 +123,7 @@ export const countries: Country[] = [
       'Germany runs government-backed ethical recruitment programmes for nurses from several countries. The official programme pages we read do not name Nepal, so Nepali candidates currently rely on employer-led and training routes. Germany and Nepal signed a skilled-worker cooperation statement in 2023, so the situation may change.',
     ],
     watch: [
-      'Check the WHO health-workforce list first. German law bars private agencies from recruiting people from listed countries for healthcare and nursing jobs, including nursing-training placements. Only the Federal Employment Agency may do so. The list was last updated in 2023 and a revision is due in 2026. The German source we read does not say whether Nepal is on it, so confirm with the Federal Employment Agency before recruiting.',
+      'German law (section 38 of the Employment Ordinance) bars private agencies from recruiting people from WHO-listed countries for healthcare and nursing jobs, including nursing-training placements and advertising aimed at those countries. Only the Federal Employment Agency may do so, and fines can reach 30,000 euros. State sources that reproduce the annex list Nepal, and WHO has said an updated list will be published later in 2026 with Nepal proposed for removal. Germany would have to amend its own annex, and we have not seen that happen. Employers should confirm the current list with the Federal Employment Agency.',
       'Confirm with Nepal\'s Department of Foreign Employment what approvals apply to Nepali workers going to Germany.',
       'Language courses and exams are separate costs for candidates. They should be openly priced, and candidates should be free to use any recognised provider.',
       'Do not promise visas, jobs or qualification recognition. Decisions belong to German authorities.',
@@ -133,7 +133,8 @@ export const countries: Country[] = [
       'German language courses are a separate paid education service from Aama Care Academy, priced openly before anyone enrols. They are not a condition of being introduced to an employer.',
       'Candidates may use any recognised language provider, and exams are taken with independent examiners.',
       'We never hold passports or documents, and we never take a share of a candidate\'s training pay.',
-      'This route is in preparation. We do not place candidates in Germany until the legal checks above are completed.',
+      'Aama Care does not recruit directly for Germany. Our plan is to work with partners who are legally entitled to run the recruitment, such as programmes of the Federal Employment Agency, with no cost to candidates. No partnership is agreed yet, so we do not place candidates in Germany until it is confirmed in writing and the legal checks above are completed.',
+      'Free recruitment programme: under any partnership we sign, candidates will pay no recruitment or placement fee.',
     ],
     sources: [
       { label: 'Nursing and care professionals: rules (Make it in Germany)', url: 'https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/admission-labour-market/nursing-and-care-professionals' },

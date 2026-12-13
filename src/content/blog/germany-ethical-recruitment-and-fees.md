@@ -40,7 +40,7 @@ Aama Care charges candidates **no recruitment or placement fee**. Employers pay 
 
 ## Nepal's side
 
-Nepal regulates foreign employment through the Department of Foreign Employment. Aama Care is registered in Nepal, and for employers abroad we explain the hiring routes on our [employer approvals checklist](/hire-from-nepal/employer-approvals/). For Germany specifically, we have not confirmed which Nepali approvals apply, and we do not say approvals can be skipped. Our [Germany country guide](/hire-from-nepal/germany/) records that the route is in preparation.
+Nepal regulates foreign employment through the Department of Foreign Employment. Aama Care is registered in Nepal, and for employers abroad we explain the hiring routes on our [employer approvals checklist](/hire-from-nepal/employer-approvals/). For Germany specifically, we have not confirmed which Nepali approvals apply, and we do not say approvals can be skipped. Our [Germany country guide](/hire-from-nepal/germany/) records that we do not recruit directly and plan to work only through partners entitled to do so, with a free programme for candidates.
 
 ## What to do if someone offers you shortcuts
 

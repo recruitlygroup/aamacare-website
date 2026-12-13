@@ -89,7 +89,7 @@ A worker from abroad needs: a named mentor, accommodation, help with registratio
 ## How to work with Aama Care on Germany
 
 1. **Tell us the roles and numbers,** and whether you want EU-passport candidates, BA-programme candidates, or an eventual Nepal pipeline.
-2. **Understand our position.** We do not place Nepali candidates into German care or nursing jobs while the WHO-list rule applies, and we will not claim otherwise. If the German list changes, we will verify the new text and Nepal's approvals first.
+2. **Understand our position.** We do not recruit Nepali candidates directly into German care or nursing jobs while the WHO-list rule applies. We plan to work with partners who are legally entitled to run the process, with no recruitment or placement fee for candidates. No partnership is agreed yet, and we will not claim otherwise. If the German list changes, we will verify the new text and Nepal's approvals first.
 3. **Read** our [Germany country guide](/hire-from-nepal/germany/), our [employer approvals checklist](/hire-from-nepal/employer-approvals/) and our [guide to hiring Nepali caregivers](/blog/employer-guide-hiring-nepali-caregivers/).
 4. **Contact us** for a written conversation about what is possible. Employers pay for recruitment. Candidates pay no recruitment or placement fee.
 
