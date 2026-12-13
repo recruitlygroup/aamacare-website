@@ -191,7 +191,7 @@ export const countries: Country[] = [
       'The initial residence permit application fee is 300 euros. The permit is valid for two years, then renewed for three.',
       'Law 5275/2026 took effect in February 2026 and merged the work and residence permit steps into a single application for most categories.',
     ],
-    watch: [
+    watch: ['Nepal has no government-to-government agreement with Greece that we could find, and Nepal\'s Department of Foreign Employment has called individual sending to Europe illegal. Confirm the lawful route before recruiting. Read our 10-part Greece series.', 
       'Confirm that caregiver or domestic-helper specialties are open in the current quota decision before recruiting.',
       'Rules changed in 2026. Check the latest with a Greek immigration lawyer or the Greek mission.',
       'Nepal restricts migration for domestic work. Confirm with the Department of Foreign Employment what is allowed before any recruitment.',
